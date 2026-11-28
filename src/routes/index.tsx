@@ -24,7 +24,7 @@ import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 const STUDIO_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "ExerciseGym",
-  name: "Rebél Fitness Club - Calisthenics Gym",
+  name: "REBÉL Fitness Club - Calisthenics Gym",
   alternateName: "REBÉL",
   url: "https://bearebel.in",
   description:
@@ -57,10 +57,10 @@ const STUDIO_JSON_LD = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Rebél — Calisthenics & Machine-Free Gym in HSR Layout, Bangalore" },
-      { name: "description", content: "Rebél is HSR Layout, Bangalore's coach-led, machine-free calisthenics and strength gym. Group classes (calisthenics, weightlifting, yoga, spin, Pilates) and 1:1 50+ training. Assessment-led levels, dedicated skill coaching and in-house dietitians." },
-      { name: "keywords", content: "calisthenics gym Bangalore, calisthenics Bangalore, gym in HSR Layout, machine-free gym Bangalore, group fitness classes HSR Layout, weightlifting classes Bangalore, yoga spin pilates HSR Layout, functional strength training Bangalore, 50+ fitness Bangalore, Cult alternative HSR Layout" },
-      { property: "og:title", content: "Rebél — Calisthenics & Machine-Free Gym in Bangalore" },
+      { title: "REBÉL — Calisthenics & Machine-Free Gym in HSR Layout, Bangalore" },
+      { name: "description", content: "REBÉL is HSR Layout, Bangalore's coach-led, machine-free calisthenics and strength gym. Group classes (calisthenics, weightlifting, yoga, spin, Pilates) and 1:1 50+ training. Assessment-led levels, dedicated skill coaching and in-house dietitians." },
+      { name: "keywords", content: "calisthenics gym Bangalore, calisthenics Bangalore, gym in HSR Layout, machine-free gym Bangalore, group fitness classes HSR Layout, weightlifting classes Bangalore, yoga spin pilates HSR Layout, functional strength training Bangalore, 50+ fitness Bangalore" },
+      { property: "og:title", content: "REBÉL — Calisthenics & Machine-Free Gym in Bangalore" },
       { property: "og:description", content: "Coach-led calisthenics, weightlifting, yoga, spin, Pilates and 1:1 50+ strength training in HSR Layout, Bengaluru." },
       { property: "og:url", content: "https://bearebel.in/" },
       { property: "og:type", content: "website" },
@@ -76,7 +76,7 @@ function Home() {
   const navigate = useNavigate();
   useWebMCP({
     name: "open_rebel_offering",
-    description: "Open one of the Rebél offerings shown on this page.",
+    description: "Open one of the REBÉL offerings shown on this page.",
     inputSchema: {
       type: "object",
       properties: {
@@ -88,7 +88,7 @@ function Home() {
       runWebMCPTool("open_rebel_offering", async () => {
         if (signal.aborted) throw new Error("Request cancelled.");
         if (!["group_classes", "fifty_plus"].includes(offering)) {
-          throw new Error("Choose one of the Rebél offerings shown on this page.");
+          throw new Error("Choose one of the REBÉL offerings shown on this page.");
         }
         const route: Record<string, string> = {
           group_classes: "/bohofit",

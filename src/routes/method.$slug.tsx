@@ -6,8 +6,8 @@ import { METHOD_CHAPTERS } from "@/lib/methodChapters";
 export const Route = createFileRoute("/method/$slug")({
   head: ({ params }) => {
     const chapter = METHOD_CHAPTERS.find((c) => c.slug === params.slug);
-    const title = chapter ? `${chapter.title} — The Rebél Method` : "The Rebél Method";
-    const desc = chapter?.subtitle ?? "The Rebél training method.";
+    const title = chapter ? `${chapter.title} — The REBÉL Method` : "The REBÉL Method";
+    const desc = chapter?.subtitle ?? "The REBÉL training method.";
     return {
       meta: [
         { title: title },
@@ -51,7 +51,7 @@ function ChapterPage() {
             hash="method"
             className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors"
           >
-            <ArrowLeft size={16} /> The Rebél Method
+            <ArrowLeft size={16} /> The REBÉL Method
           </Link>
 
           <p
@@ -75,7 +75,7 @@ function ChapterPage() {
               Placeholder chapter — real content to follow.
             </p>
             <p>
-              This chapter of the Rebél Method covers <strong className="text-white">{chapter.title.toLowerCase()}</strong>. It sits inside our training philosophy: coach-led, machine-free, and built for real bodies moving through real weeks.
+              This chapter of the REBÉL Method covers <strong className="text-white">{chapter.title.toLowerCase()}</strong>. It sits inside our training philosophy: coach-led, machine-free, and built for real bodies moving through real weeks.
             </p>
             <p>
               We will walk through the principles we use in the studio, the way our coaches apply them across formats, and how we adapt them for beginners, intermediates, and members training at 50+.

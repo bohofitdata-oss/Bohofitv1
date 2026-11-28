@@ -24,7 +24,7 @@ const FAQS = [
   },
   {
     q: "What if I have an injury or medical condition?",
-    a: "Tell us at booking. Coaches modify every movement. For 50+ or rehab-heavy cases, our 1:1 Rebél 50+ track is the right fit.",
+    a: "Tell us at booking. Coaches modify every movement. For 50+ or rehab-heavy cases, our 1:1 REBÉL 50+ track is the right fit.",
   },
   {
     q: "Is the diet plan included?",
@@ -32,7 +32,7 @@ const FAQS = [
   },
   {
     q: "Can I switch between programs?",
-    a: "Yes — 6+ month memberships include Smart Switch (₹599 ERP fee for plan transfers). Switch from Level 1 to Level 2, or into Level 3 REBEL UNLIMITED, anytime.",
+    a: "Yes — 6+ month memberships include Smart Switch (₹599 ERP fee for plan transfers). Switch from Level 1 to Level 2, or into Level 3 REBÉL UNLIMITED, anytime.",
   },
   {
     q: "Where are you located?",

@@ -15,10 +15,10 @@ export const Route = createFileRoute("/auth")({
     typeof s.next === "string" ? { next: s.next } : {},
   head: () => ({
     meta: [
-      { title: "Sign in — Rebél" },
-      { name: "description", content: "Sign in to your Rebél account with Google, email or your mobile number." },
-      { property: "og:title", content: "Sign in — Rebél" },
-      { property: "og:description", content: "Sign in to your Rebél account with Google, email or your mobile number." },
+      { title: "Sign in — REBÉL" },
+      { name: "description", content: "Sign in to your REBÉL account with Google, email or your mobile number." },
+      { property: "og:title", content: "Sign in — REBÉL" },
+      { property: "og:description", content: "Sign in to your REBÉL account with Google, email or your mobile number." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -94,7 +94,7 @@ function AuthPage() {
         <div className="rounded-2xl border border-border bg-card p-7 shadow-card">
           <h1 className="text-2xl font-black">{mode === "signup" ? "Create your account" : "Welcome back"}</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            {mode === "signup" ? "Start your Rebél journey." : "Sign in to your dashboard."}
+            {mode === "signup" ? "Start your REBÉL journey." : "Sign in to your dashboard."}
           </p>
 
           {/* Google */}

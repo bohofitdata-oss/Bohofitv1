@@ -22,7 +22,7 @@ export function GiftForParentCTA() {
             <a
               href={waLink(
                 BOHOFIT_WHATSAPP,
-                "Hi Rebél, I want to gift the 12-week Rebél at 50+ program to my parent. Please share next steps.",
+                "Hi REBÉL, I want to gift the 12-week REBÉL at 50+ program to my parent. Please share next steps.",
               )}
               target="_blank"
               rel="noopener noreferrer"

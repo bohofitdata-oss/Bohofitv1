@@ -15,7 +15,7 @@ export function bookingConfirmationMessage(p: {
   slot?: string | null;
 }) {
   const lines = [
-    `Hi ${p.name.split(" ")[0]}, your Rebél booking is received ✅`,
+    `Hi ${p.name.split(" ")[0]}, your REBÉL booking is received ✅`,
     `Program: ${p.program}`,
     p.plan ? `Plan: ${p.plan}` : null,
     p.mode ? `Mode: ${p.mode}` : null,

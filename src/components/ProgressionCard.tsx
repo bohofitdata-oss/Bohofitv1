@@ -9,7 +9,7 @@ const LEVEL_LABEL: Record<string, string> = {
   foundation: "Foundation",
   performance: "Performance",
   longevity: "Longevity",
-  fifty_plus: "Rebél Unpause",
+  fifty_plus: "REBÉL Unpause",
 };
 
 export function ProgressionCard({ userId }: { userId: string }) {

@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/cafe")({
   head: () => ({
     meta: [
-      { title: "Rebél Café — Food that fuels your workouts" },
-      { name: "description", content: "Macro-tagged breakfast, lunch & dinner bowls plus monthly meal subscriptions at Rebél Café." },
-      { property: "og:title", content: "Rebél Café — Food that fuels your workouts" },
-      { property: "og:description", content: "Macro-tagged breakfast, lunch & dinner bowls plus monthly meal subscriptions at Rebél Café." },
+      { title: "REBÉL Café — Food that fuels your workouts" },
+      { name: "description", content: "Macro-tagged breakfast, lunch & dinner bowls plus monthly meal subscriptions at REBÉL Café." },
+      { property: "og:title", content: "REBÉL Café — Food that fuels your workouts" },
+      { property: "og:description", content: "Macro-tagged breakfast, lunch & dinner bowls plus monthly meal subscriptions at REBÉL Café." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -43,7 +43,7 @@ type Tab = "breakfast" | "lunch" | "subs";
 
 const WHATSAPP =
   "https://wa.me/919999999999?text=" +
-  encodeURIComponent("Hi Rebél, I'd like a free dietitian consultation.");
+  encodeURIComponent("Hi REBÉL, I'd like a free dietitian consultation.");
 
 function CafePage() {
   const [tab, setTab] = useState<Tab>("breakfast");
@@ -53,7 +53,7 @@ function CafePage() {
     <SiteShell>
       <section className="container mx-auto px-5 pt-12 md:pt-20 pb-6">
         <Reveal>
-          <p className="rebel-label">Rebél Café</p>
+          <p className="rebel-label">REBÉL Café</p>
           <h1 className="rebel-hero-title text-4xl md:text-6xl font-black mt-3 leading-[0.95]">
             Food that <span style={{ fontStyle: "italic", color: "#FF2233" }}>fuels</span> the work.
           </h1>

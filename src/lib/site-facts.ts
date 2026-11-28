@@ -10,5 +10,5 @@ export const PEOPLE_TRAINED = "2,700+ people trained since 2022";
 export const CLASS_LEVEL_NAMES = {
   start: "Level 1 START",
   strength: "Level 2 STRENGTH",
-  unlimited: "Level 3 REBEL UNLIMITED",
+  unlimited: "Level 3 REBÉL UNLIMITED",
 };

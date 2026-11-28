@@ -29,7 +29,7 @@ const ROUTINES = { start: { asset: startRoutine, filename: "REBEL-Level-1-START-
 export const Route = createFileRoute("/bohofit")({
   head: () => ({ meta: [
     { title: "Calisthenics, Weightlifting & Group Classes in HSR Layout, Bangalore — REBÉL" },
-    { name: "description", content: "Coach-led calisthenics, weightlifting, yoga, spin and Pilates classes in HSR Layout, Bangalore. Level 1 START for beginners, Level 2 STRENGTH, or all-access REBEL UNLIMITED from ₹3,999." },
+    { name: "description", content: "Coach-led calisthenics, weightlifting, yoga, spin and Pilates classes in HSR Layout, Bangalore. Level 1 START for beginners, Level 2 STRENGTH, or all-access REBÉL UNLIMITED from ₹3,999." },
     { name: "keywords", content: "calisthenics classes Bangalore, weightlifting classes HSR Layout, group fitness classes Bangalore, yoga spin pilates HSR Layout, beginner calisthenics Bangalore, gym in HSR Layout 24th Main, strength training classes Bangalore" },
     { property: "og:title", content: "REBÉL Group Classes — Calisthenics, Weightlifting & Mobility in Bangalore" },
     { property: "og:description", content: "Three structured levels for calisthenics, weightlifting, yoga, spin and Pilates in HSR Layout, Bangalore. Machine-free coaching from ₹3,999." },
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/bohofit")({
 const LEVELS: Record<ClassLevel, { name: string; level: string; tagline: string; sub: string; count: number; footer: string; image: string }> = {
   start: { name: "START", level: "LEVEL 1", tagline: "Your first level. Your next step.", sub: "For beginners & comeback journeys.", count: 3, footer: "From beginner → consistent & confident", image: startPhoto.url },
   strength: { name: "STRENGTH", level: "LEVEL 2", tagline: "Already training? Go further.", sub: "For serious training & performance.", count: 3, footer: "From trained → strong & performance-driven", image: strengthPhoto.url },
-  unlimited: { name: "REBEL UNLIMITED", level: "LEVEL 3 • ALL-ACCESS", tagline: "Train everything. One membership.", sub: "Every format, ground floor + fifth floor, together.", count: 6, footer: "Transfer on 6 & 12-month (outsider only, ₹599 ERP) • Smart Switch across formats", image: unlimitedPhoto.url },
+  unlimited: { name: "REBÉL UNLIMITED", level: "LEVEL 3 • ALL-ACCESS", tagline: "Train everything. One membership.", sub: "Every format, ground floor + fifth floor, together.", count: 6, footer: "Transfer on 6 & 12-month (outsider only, ₹599 ERP) • Smart Switch across formats", image: unlimitedPhoto.url },
 };
 const HOW = ["Book a free trial class", "Pick your plan", "Walk in to your level's routine — no booking needed", "Move up when your coach says you're ready"];
 

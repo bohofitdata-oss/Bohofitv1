@@ -33,9 +33,9 @@ export const Route = createFileRoute("/app/onboarding")({
   head: () => ({
     meta: [
       { title: "Start — REBÉL" },
-      { name: "description", content: "Share your goals and training needs to shape your Rebél member plan." },
+      { name: "description", content: "Share your goals and training needs to shape your REBÉL member plan." },
       { property: "og:title", content: "Start — REBÉL" },
-      { property: "og:description", content: "Share your goals and training needs to shape your Rebél member plan." },
+      { property: "og:description", content: "Share your goals and training needs to shape your REBÉL member plan." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -16,8 +16,8 @@ import { getTakenConsultationSlots } from "@/lib/consultation.functions";
 type Program = "unpause" | "fifty_plus";
 
 const PROGRAM_LABEL: Record<Program, string> = {
-  unpause: "Rebél Unpause",
-  fifty_plus: "Rebél at 50+",
+  unpause: "REBÉL Unpause",
+  fifty_plus: "REBÉL at 50+",
 };
 
 // Slots: hourly, 07:00 → 19:00
@@ -166,7 +166,7 @@ export function ConsultationBooking({ program, problemAreas = [], eyebrow, headl
   if (submitted) {
     const dayLabel = days.find((d) => d.iso === submitted.date);
     const summary = `${dayLabel?.weekday ?? ""} ${dayLabel?.label ?? submitted.date} · ${fmtTime(submitted.time)}`;
-    const waMsg = `Hi ${submitted.name.split(" ")[0]}, your Rebél consultation for ${PROGRAM_LABEL[program]} is booked ✅\nWhen: ${summary}\nWe'll call you shortly to confirm.`;
+    const waMsg = `Hi ${submitted.name.split(" ")[0]}, your REBÉL consultation for ${PROGRAM_LABEL[program]} is booked ✅\nWhen: ${summary}\nWe'll call you shortly to confirm.`;
     return (
       <div className="rebel-card rounded-2xl p-6 md:p-8 text-center">
         <div
@@ -183,7 +183,7 @@ export function ConsultationBooking({ program, problemAreas = [], eyebrow, headl
         </p>
         <p className="mt-1 font-semibold text-white">{summary}</p>
         <p className="mt-4 text-sm" style={{ color: "#CCCCCC" }}>
-          You'll receive a WhatsApp / email confirmation. Team Rebél will call you within 2 hours.
+          You'll receive a WhatsApp / email confirmation. Team REBÉL will call you within 2 hours.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button asChild className="bg-[#25D366] text-white border-0 hover:opacity-90">

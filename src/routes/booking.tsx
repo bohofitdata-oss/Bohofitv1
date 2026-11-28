@@ -20,7 +20,7 @@ export const Route = createFileRoute("/booking")({
   head: () => ({
     meta: [
       { title: "Book a Free Trial — REBÉL Calisthenics & Strength Gym, HSR Layout Bangalore" },
-      { name: "description", content: "Book your free trial class at REBÉL in HSR Layout, Bangalore. Try Level 1 START, Level 2 STRENGTH, or Level 3 REBEL UNLIMITED calisthenics, weightlifting, yoga, spin and Pilates." },
+      { name: "description", content: "Book your free trial class at REBÉL in HSR Layout, Bangalore. Try Level 1 START, Level 2 STRENGTH, or Level 3 REBÉL UNLIMITED calisthenics, weightlifting, yoga, spin and Pilates." },
       { name: "keywords", content: "free gym trial HSR Layout, calisthenics trial class Bangalore, book group fitness class HSR Layout, strength training trial Bangalore" },
       { property: "og:title", content: "Book a Free Trial — REBÉL Bangalore" },
       { property: "og:description", content: "Book a free trial class in HSR Layout, Bangalore — calisthenics, weightlifting, yoga, spin and Pilates." },
@@ -103,7 +103,7 @@ function BookingPage() {
     <SiteShell>
       <section className="container mx-auto max-w-2xl px-5 pt-16 pb-20">
         <Reveal>
-          <p className="text-xs uppercase tracking-[0.18em]" style={{ color: "#89010A" }}>Rebél Group Classes</p>
+          <p className="text-xs uppercase tracking-[0.18em]" style={{ color: "#89010A" }}>REBÉL Group Classes</p>
           <h1 className="mt-2 text-3xl md:text-5xl font-black tracking-tight text-white">Join your first class.</h1>
           <p className="mt-3" style={{ color: "#CCCCCC" }}>
             Tell us about you — we'll share the schedule and the right plan. Payment happens after your first class.

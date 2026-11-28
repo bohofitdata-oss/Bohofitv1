@@ -123,8 +123,8 @@ export async function saveBooking(input: SaveBookingInput): Promise<SaveBookingR
 }
 
 export const PROGRAM_LABEL: Record<BookingProgram, string> = {
-  group_classes: "Rebél Group Classes",
-  fifty_plus: "Rebél 1:1",
+  group_classes: "REBÉL Group Classes",
+  fifty_plus: "REBÉL 1:1",
 };
 
 // Reschedule fee logic (front-end only):

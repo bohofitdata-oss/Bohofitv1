@@ -6,10 +6,10 @@ import { Heart, Calendar, MessageSquareQuote, CheckCircle2 } from "lucide-react"
 export const Route = createFileRoute("/family/$token")({
   head: () => ({
     meta: [
-      { title: "Rebél — Family progress" },
-      { name: "description", content: "View the family progress shared with you by Rebél." },
-      { property: "og:title", content: "Rebél — Family progress" },
-      { property: "og:description", content: "View the family progress shared with you by Rebél." },
+      { title: "REBÉL — Family progress" },
+      { name: "description", content: "View the family progress shared with you by REBÉL." },
+      { property: "og:title", content: "REBÉL — Family progress" },
+      { property: "og:description", content: "View the family progress shared with you by REBÉL." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
@@ -57,7 +57,7 @@ function FamilyView() {
           <Heart className="w-10 h-10 text-primary mx-auto" />
           <h1 className="mt-4 text-xl font-black">This link is no longer active</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Ask your family member to send you a fresh link from their Rebél dashboard.
+            Ask your family member to send you a fresh link from their REBÉL dashboard.
           </p>
         </div>
       </div>
@@ -71,7 +71,7 @@ function FamilyView() {
       <div className="max-w-md mx-auto">
         <div className="text-center">
           <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-muted-foreground border border-border rounded-full px-3 py-1 bg-background">
-            <Heart className="w-3 h-3 text-primary" /> Rebél · Family update
+            <Heart className="w-3 h-3 text-primary" /> REBÉL · Family update
           </div>
           <h1 className="mt-5 text-3xl font-black">
             {data.first_name} is showing up.
@@ -136,7 +136,7 @@ function FamilyView() {
         )}
 
         <p className="mt-8 text-center text-[11px] text-muted-foreground">
-          This is a private read-only update from Rebél at HSR Layout, Bangalore.
+          This is a private read-only update from REBÉL at HSR Layout, Bangalore.
         </p>
       </div>
     </div>

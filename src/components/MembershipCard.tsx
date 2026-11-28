@@ -20,10 +20,10 @@ type Membership = {
 const PROGRAM_LABEL: Record<string, string> = {
   start: "Level 1 START",
   strength: "Level 2 STRENGTH",
-  unlimited: "Level 3 REBEL UNLIMITED",
+  unlimited: "Level 3 REBÉL UNLIMITED",
 
-  group_classes: "Rebél 1:1",
-  longevity: "Rebél Unpause",
+  group_classes: "REBÉL 1:1",
+  longevity: "REBÉL Unpause",
 };
 
 export function MembershipCard({ userId }: { userId: string }) {

@@ -8,9 +8,9 @@ export const Route = createFileRoute("/app/")({
   head: () => ({
     meta: [
       { title: "Today — REBÉL" },
-      { name: "description", content: "Your Rebél member home and next training step." },
+      { name: "description", content: "Your REBÉL member home and next training step." },
       { property: "og:title", content: "Today — REBÉL" },
-      { property: "og:description", content: "Your Rebél member home and next training step." },
+      { property: "og:description", content: "Your REBÉL member home and next training step." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -72,7 +72,7 @@ export function PaymentScreen({ bookingId, amountInr, programLabel, planLabel, s
         key: order.keyId,
         amount: order.amount,
         currency: order.currency,
-        name: "Rebél",
+        name: "REBÉL",
         description: programLabel,
         order_id: order.orderId,
         prefill: { name: customer.name, email: customer.email, contact: customer.phone },

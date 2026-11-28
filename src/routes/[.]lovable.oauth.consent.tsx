@@ -37,10 +37,10 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
   ),
   head: () => ({
     meta: [
-      { title: "Connect an app — Rebél" },
-      { name: "description", content: "Review and approve an app's access to your Rebél account." },
-      { property: "og:title", content: "Connect an app — Rebél" },
-      { property: "og:description", content: "Review and approve an app's access to your Rebél account." },
+      { title: "Connect an app — REBÉL" },
+      { name: "description", content: "Review and approve an app's access to your REBÉL account." },
+      { property: "og:title", content: "Connect an app — REBÉL" },
+      { property: "og:description", content: "Review and approve an app's access to your REBÉL account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -84,7 +84,7 @@ function ConsentPage() {
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">REBÉL account connection</p>
         <h1 className="mt-4 text-2xl font-bold">Connect {clientName}?</h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          {clientName} is requesting access to your Rebél account as {details.user.email}. Approve only if you trust this app.
+          {clientName} is requesting access to your REBÉL account as {details.user.email}. Approve only if you trust this app.
         </p>
         {details.scope && <p className="mt-4 text-sm text-muted-foreground">Requested access: {details.scope}</p>}
         {error && <p className="mt-4 text-sm text-destructive" role="alert">{error}</p>}

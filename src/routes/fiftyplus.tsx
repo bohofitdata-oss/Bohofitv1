@@ -50,7 +50,7 @@ function FiftyPlusPage() {
   const toggle = (area: string) => setSelected(current => toggleFocus(current, area));
   useWebMCP({
     name: "get_50plus_focus",
-    description: "Read the currently selected 50+ by Rebél training focus areas.",
+    description: "Read the currently selected 50+ by REBÉL training focus areas.",
     annotations: { readOnlyHint: true },
     execute: (_args: Record<string, never>, { signal }) => runWebMCPTool("get_50plus_focus", () => {
       if (signal.aborted) throw new Error("Request cancelled.");
@@ -59,7 +59,7 @@ function FiftyPlusPage() {
   });
   useWebMCP({
     name: "toggle_50plus_focus",
-    description: "Select or clear one of the visible 50+ by Rebél focus areas.",
+    description: "Select or clear one of the visible 50+ by REBÉL focus areas.",
     inputSchema: { type: "object", properties: { problem: { type: "string", enum: FIFTYPLUS_FOCUS_AREAS, description: "Focus area to toggle." } }, required: ["problem"] },
     execute: ({ problem }: { problem: string }, { signal }) => runWebMCPTool("toggle_50plus_focus", () => {
       if (signal.aborted) throw new Error("Request cancelled.");

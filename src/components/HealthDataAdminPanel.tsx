@@ -178,7 +178,7 @@ export function HealthDataAdminPanel() {
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <h2 className="text-2xl font-black">Rebél Unpause — health data</h2>
+        <h2 className="text-2xl font-black">REBÉL Unpause — health data</h2>
         <Button onClick={exportAll} variant="outline" size="sm"><Download className="w-4 h-4 mr-2" />Export CSV</Button>
       </div>
 
@@ -338,7 +338,7 @@ export function HealthDataAdminPanel() {
                           <a
                             href={waLink(
                               personProfile.phone || BOHOFIT_WHATSAPP,
-                              `Hi ${personProfile.full_name?.split(" ")[0] ?? "there"}, your Rebél gynec consultation report is ready. View it in your member dashboard: ${typeof window !== "undefined" ? window.location.origin : ""}/longevity/me`
+                              `Hi ${personProfile.full_name?.split(" ")[0] ?? "there"}, your REBÉL gynec consultation report is ready. View it in your member dashboard: ${typeof window !== "undefined" ? window.location.origin : ""}/longevity/me`
                             )}
                             target="_blank"
                             rel="noopener noreferrer"

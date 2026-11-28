@@ -1865,6 +1865,24 @@ export type Database = {
         Args: { _booking_id: string; _razorpay_payment_id: string }
         Returns: undefined
       }
+      my_longevity_progress_unchanged: {
+        Args: {
+          _first_name: string
+          _id: string
+          _next_session_at: string
+          _package_size: number
+          _package_status: Database["public"]["Enums"]["package_status_kind"]
+          _program_name: string
+          _sessions_completed: number
+          _sessions_total: number
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      my_profile_level: {
+        Args: never
+        Returns: Database["public"]["Enums"]["rebel_level"]
+      }
       program_slot_availability: {
         Args: { _program: Database["public"]["Enums"]["slot_program"] }
         Returns: {

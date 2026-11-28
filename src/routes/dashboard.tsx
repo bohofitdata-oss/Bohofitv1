@@ -109,7 +109,7 @@ function DashboardPage() {
     if (Number.isNaN(w)) return toast.error("Enter a valid weight");
     const { data, error } = await supabase
       .from("progress_logs")
-      .insert({ user_id: userId, weight_kg: w, attended: true, log_date: new Date().toISOString().slice(0, 10) })
+      .insert({ user_id: userId, weight_kg: w, attended: false, log_date: new Date().toISOString().slice(0, 10) })
       .select()
       .single();
     if (error) return toast.error(error.message);

@@ -7,6 +7,8 @@ import { FAQTeaser } from "@/components/FAQTeaser";
 import { ReferralSection } from "@/components/ReferralSection";
 import { RebelGallery } from "@/components/RebelGallery";
 import { ProgramCarousel } from "@/components/ProgramCarousel";
+import { TrainingEntry } from "@/components/TrainingEntry";
+import { IntroVideo } from "@/components/IntroVideo";
 
 import { WhatYouGet } from "@/components/WhatYouGet";
 import { CompareTable } from "@/components/CompareTable";
@@ -15,7 +17,6 @@ import { RebelJourney } from "@/components/RebelJourney";
 
 import { Button } from "@/components/ui/button";
 import { TM } from "@/components/TM";
-import heroPhoto from "@/assets/rebel-unlimited-members.jpg.asset.json";
 import fiftyPhoto from "@/assets/rebel-fiftyplus-member.webp.asset.json";
 import { GOOGLE_REVIEW_SNAPSHOT } from "@/lib/google-review-snapshot";
 import { BOHOFIT_PHONE, REBEL_EMAIL } from "@/components/EmergencyCTA";
@@ -58,10 +59,12 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "REBÉL — Calisthenics & Machine-Free Gym in HSR Layout, Bangalore" },
-      { name: "description", content: "REBÉL is HSR Layout, Bangalore's coach-led, machine-free calisthenics and strength gym. Group classes (calisthenics, weightlifting, yoga, spin, Pilates) and 1:1 50+ training. Assessment-led levels, dedicated skill coaching and in-house dietitians." },
-      { name: "keywords", content: "calisthenics gym Bangalore, calisthenics Bangalore, gym in HSR Layout, machine-free gym Bangalore, group fitness classes HSR Layout, weightlifting classes Bangalore, yoga spin pilates HSR Layout, functional strength training Bangalore, 50+ fitness Bangalore" },
+      { name: "description", content: "Find your level at REBÉL in HSR Layout, Bangalore. Beginner and advanced calisthenics, strength, yoga, Pilates and spin classes. Book a free trial." },
+      { name: "keywords", content: "calisthenics gym Bangalore, calisthenics Bangalore, gym in HSR Layout, machine-free gym Bangalore, group fitness classes HSR Layout, weightlifting classes Bangalore, yoga spin pilates HSR Layout, functional strength training Bangalore, 50+ fitness Bangalore, gym near me, calisthenics gym near me, fitness center near me, Pilates center near me, yoga center near me, beginner friendly gym Bangalore, advanced calisthenics HSR Layout" },
       { property: "og:title", content: "REBÉL — Calisthenics & Machine-Free Gym in Bangalore" },
-      { property: "og:description", content: "Coach-led calisthenics, weightlifting, yoga, spin, Pilates and 1:1 50+ strength training in HSR Layout, Bengaluru." },
+      { property: "og:description", content: "Beginner to advanced. Coach-led calisthenics, strength, yoga, Pilates and spin in HSR Layout, Bangalore. Guidance included — no paid-PT upsell." },
+      { name: "twitter:title", content: "REBÉL — Calisthenics & Machine-Free Gym in Bangalore" },
+      { name: "twitter:description", content: "Find your level in HSR Layout. Beginner and advanced group classes, skill coaching and a free trial." },
       { property: "og:url", content: "https://bearebel.in/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -101,6 +104,7 @@ function Home() {
   return (
     <SiteShell>
       <HeroPanel />
+      <TrainingEntry />
       <div id="group-classes" className="scroll-mt-20"><ProgramCarousel /></div>
       <WhatYouGet />
       <CompareTable />
@@ -125,13 +129,14 @@ function Home() {
 /* ───────────────────────── HERO ───────────────────────── */
 
 function HeroPanel() {
-  return <section className="member-hero relative flex items-center overflow-hidden">
-    <img src={heroPhoto.url} alt="REBÉL members training together in the studio" className="absolute inset-0 w-full h-full object-cover" />
+  return <section className="member-hero video-intro relative flex items-center overflow-hidden">
+    <IntroVideo />
     <div aria-hidden className="absolute inset-0 hero-shade" />
     <div className="relative container mx-auto px-5 md:px-8 py-16 md:py-20">
-      <p className="hero-brand-line font-mono text-xs text-foreground mb-6">REBÉL<TM /> | MACHINE-FREE | BANGALORE</p>
-      <h1 className="font-medium text-foreground">Fitness you<br />actually finish.</h1>
-      <p className="mt-6 text-sm text-foreground/85 max-w-[32ch]">Coach-led group classes. A clear path from your first rep to your next level.</p>
+      <p className="hero-brand-line font-mono text-xs text-foreground mb-6">MACHINE-FREE | BANGALORE</p>
+      <h1 className="font-medium text-foreground">REBÉL<TM /><br /><span>Not your usual gym.</span></h1>
+      <p className="mt-6 text-base text-foreground max-w-[32ch]">Fitness you actually finish.</p>
+      <p className="mt-3 text-sm text-foreground/85 max-w-[36ch]">Your first rep. Your first handstand. A coach for every next step.</p>
       <Button asChild variant="secondary" className="rounded-full mt-8 h-11 px-6 bg-foreground text-background hover:bg-foreground/90"><Link to="/booking">Book a free trial →</Link></Button>
     </div>
   </section>;

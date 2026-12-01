@@ -4,6 +4,8 @@
 - Protect MCP with the app's OAuth issuer and forward each verified caller token through the existing user-scoped data helper; this preserves per-member RLS boundaries.
 - Keep public studio facts and class display names in `src/lib/site-facts.ts`, separate from booking schedules and payment identifiers; presentation updates must not change transactional logic.
 - Use the shared `TM` component for prominent trademark treatments; consistent superscripts avoid repeated inline styling.
+- Reuse `TrainingEntry` for public beginner/advanced panels and pass the selected level through validated Group Classes search state; entry links must show the intended level without bypassing its eligibility warning.
+- Keep intro video playback muted with a poster, explicit playback control and reduced-motion preference handling; the opening must remain usable without autoplay.
 - Pass page-specific consultation times and concern notes as optional booking props, with defaults unchanged; UnPause and 50+ share slot configuration without altering inserts or notifications.
 - Keep 50+ body-map focus data browser-safe and separate from its presentation; map dots, mobile chips and MCP use the same selection catalogue.
 - Keep Group Classes plans in a shared catalogue used by the page and Razorpay handlers; derive server charge amounts from plan IDs, never browser prices.

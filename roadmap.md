@@ -1,5 +1,12 @@
 # Agent integrations
 
+# Video opening and clear level entry
+
+- [x] Add the supplied muted intro video with playback and reduced-motion support.
+- [x] Add reference-inspired beginner/advanced panels and included-guidance message; use “Defy your limits” for Level 2.
+- [x] Improve homepage and Group Classes local search copy and metadata without changing plans or bookings.
+- [x] Verify mobile/desktop video, level choices and eligibility warning; all 53 native tests pass.
+
 # Group progression, comparison and membership update
 
 - [x] Replace unsupported competitor claims with respectful REBÉL standards and owner-reported retention.

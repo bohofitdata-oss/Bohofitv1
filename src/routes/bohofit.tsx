@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { ClassVideoReel } from "@/components/ClassVideoReel";
+import { TrainingEntry } from "@/components/TrainingEntry";
 import { GroupPlanCheckout } from "@/components/GroupPlanCheckout";
 import { GROUP_PLANS, JOINING_RULES, requiresLevelWarning, type ClassLevel, type GroupPlan } from "@/lib/group-plans";
 import { LEVEL_FORMATS, type TrainingFormat } from "@/lib/group-formats";
@@ -27,12 +28,18 @@ import { CLASS_RULEBOOK, ROUTINE_LEVELS } from "@/lib/class-rulebook";
 const ROUTINES = { start: { asset: startRoutine, filename: "REBEL-Level-1-START-Routine.png" }, strength: { asset: strengthRoutine, filename: "REBEL-Level-2-STRENGTH-Routine.png" } };
 
 export const Route = createFileRoute("/bohofit")({
+  validateSearch: (search: Record<string, unknown>): { level?: ClassLevel } => {
+    const level = search['level'];
+    return level === "start" || level === "strength" || level === "unlimited" ? { level } : {};
+  },
   head: () => ({ meta: [
     { title: "Calisthenics, Weightlifting & Group Classes in HSR Layout, Bangalore — REBÉL" },
-    { name: "description", content: "Coach-led calisthenics, weightlifting, yoga, spin and Pilates classes in HSR Layout, Bangalore. Level 1 START for beginners, Level 2 STRENGTH, or all-access REBÉL UNLIMITED from ₹3,999." },
-    { name: "keywords", content: "calisthenics classes Bangalore, weightlifting classes HSR Layout, group fitness classes Bangalore, yoga spin pilates HSR Layout, beginner calisthenics Bangalore, gym in HSR Layout 24th Main, strength training classes Bangalore" },
+    { name: "description", content: "Beginner or advanced? Find your level at REBÉL, HSR Layout, Bangalore. Coached calisthenics, weightlifting, yoga, Pilates and spin. Try a free class." },
+    { name: "keywords", content: "calisthenics classes Bangalore, weightlifting classes HSR Layout, group fitness classes Bangalore, yoga spin pilates HSR Layout, beginner calisthenics Bangalore, gym in HSR Layout 24th Main, strength training classes Bangalore, gym near me, calisthenics gym near me, fitness center near me, Pilates center near me, yoga center near me, handstand classes Bangalore, advanced calisthenics Bangalore" },
     { property: "og:title", content: "REBÉL Group Classes — Calisthenics, Weightlifting & Mobility in Bangalore" },
     { property: "og:description", content: "Three structured levels for calisthenics, weightlifting, yoga, spin and Pilates in HSR Layout, Bangalore. Machine-free coaching from ₹3,999." },
+    { name: "twitter:title", content: "REBÉL Group Classes — Find Your Level in Bangalore" },
+    { name: "twitter:description", content: "Beginner-friendly START or advanced STRENGTH. Calisthenics, free weights, yoga, Pilates and spin with coach guidance included." },
     { property: "og:url", content: "https://bearebel.in/bohofit" },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
@@ -41,15 +48,16 @@ export const Route = createFileRoute("/bohofit")({
 });
 
 const LEVELS: Record<ClassLevel, { name: string; level: string; tagline: string; sub: string; count: number; footer: string; image: string }> = {
-  start: { name: "START", level: "LEVEL 1", tagline: "Your first level. Your next step.", sub: "For beginners & comeback journeys.", count: 3, footer: "From beginner → consistent & confident", image: startPhoto.url },
-  strength: { name: "STRENGTH", level: "LEVEL 2", tagline: "Already training? Go further.", sub: "For serious training & performance.", count: 3, footer: "From trained → strong & performance-driven", image: strengthPhoto.url },
+  start: { name: "START", level: "LEVEL 1", tagline: "Your first level. Your next step.", sub: "Beginner-friendly. Never worked out or returning after a long break? Start here.", count: 3, footer: "From beginner → consistent & confident", image: startPhoto.url },
+  strength: { name: "STRENGTH", level: "LEVEL 2", tagline: "Defy your limits.", sub: "Advanced calisthenics: bodyweight strength, handstands, L-sits and lever progressions. For established fitness members.", count: 3, footer: "From trained → strong & performance-driven", image: strengthPhoto.url },
   unlimited: { name: "REBÉL UNLIMITED", level: "LEVEL 3 • ALL-ACCESS", tagline: "Train everything. One membership.", sub: "Every format, ground floor + fifth floor, together.", count: 6, footer: "Transfer on 6 & 12-month (outsider only, ₹599 ERP) • Smart Switch across formats", image: unlimitedPhoto.url },
 };
 const HOW = ["Book a free trial class", "Pick your plan", "Walk in to your level's routine — no booking needed", "Move up when your coach says you're ready"];
 
 function GroupClassesPage() {
   const navigate = useNavigate();
-  const [tab, setTab] = useState<ClassLevel>("start");
+  const search = Route.useSearch();
+  const [tab, setTab] = useState<ClassLevel>(search.level ?? "start");
   const [format, setFormat] = useState<TrainingFormat | null>(null);
   const [pending, setPending] = useState<{ type: "trial" } | { type: "plan"; plan: GroupPlan } | null>(null);
   const [checkout, setCheckout] = useState<GroupPlan | null>(null);
@@ -85,6 +93,7 @@ function GroupClassesPage() {
       <h1 className="editorial-title">Find your level.<br />Find your people.</h1>
       <p className="text-sm text-muted-foreground mt-4">Start where you are. Move up when you're ready.</p>
     </section>
+    <TrainingEntry onSelect={level => { selectTab(level); document.getElementById(`tab-${level}`)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" }); }} />
     <div className="container mx-auto px-5 md:px-8"><div className="group-tabs level-selector" role="tablist" aria-label="Class levels">{(Object.keys(LEVELS) as ClassLevel[]).map((level,index) => <Button key={level} id={`tab-${level}`} role="tab" aria-selected={tab === level} aria-pressed={tab === level} aria-controls="class-level-panel" variant="ghost" onClick={() => selectTab(level)} className={cn("level-option",tab===level && "is-selected")}><span className="level-option-number">0{index+1}</span><span className="level-option-text"><span className="font-mono text-xs">LEVEL {index+1}</span><span className="font-sans font-bold level-option-name">{LEVELS[level].name}<TM /></span><span className="level-option-audience">{index===0 ? "Beginners & comebacks" : index===1 ? "Intermediate & advanced" : "All-access membership"}</span></span><ArrowUpRight className="size-4 shrink-0 level-option-arrow"/></Button>)}</div></div>
     <div id="class-level-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
       <section className="container mx-auto px-5 md:px-8 mt-6"><div className="level-feature"><div className="level-feature-photo"><img src={meta.image} alt={`${meta.name} members training together`} className="size-full object-cover"/><span className="level-photo-sticker font-mono text-xs">{meta.count} TRAINING FORMATS</span></div><div className="level-feature-copy"><p className="font-mono text-xs text-storefront">{meta.level}</p><h2 className="font-sans font-bold text-2xl md:text-4xl mt-3">{meta.tagline}</h2><p className="text-sm mt-4">{meta.sub}</p>{tab === "strength" && <p className="font-mono text-[10px] text-storefront mt-4">INTERMEDIATE &amp; ADVANCED ONLY</p>}<Button onClick={() => enter({type:"trial"})} className="rounded-full h-12 px-6 mt-7 bg-foreground text-background hover:bg-foreground/90">Book a free trial <ArrowUpRight className="size-4"/></Button><div className="routine-actions mt-4">{ROUTINE_LEVELS[tab].map(level => <AssetDownloadButton key={level} url={ROUTINES[level].asset.url} filename={ROUTINES[level].filename} label={tab === "unlimited" ? `Download Level ${level === "start" ? "1" : "2"} routine` : "Download routine"}/>)}</div>{tab === "unlimited" && <p className="text-xs mt-3">Level 3 brings both routines together.</p>}</div></div></section>

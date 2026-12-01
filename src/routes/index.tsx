@@ -16,6 +16,7 @@ import { RebelMethod } from "@/components/RebelMethod";
 import { RebelJourney } from "@/components/RebelJourney";
 
 import { Button } from "@/components/ui/button";
+import { ArrowDownRight, Asterisk } from "lucide-react";
 import { TM } from "@/components/TM";
 import fiftyPhoto from "@/assets/rebel-fiftyplus-member.webp.asset.json";
 import { GOOGLE_REVIEW_SNAPSHOT } from "@/lib/google-review-snapshot";
@@ -132,12 +133,10 @@ function HeroPanel() {
   return <section className="member-hero video-intro relative flex items-center overflow-hidden">
     <IntroVideo />
     <div aria-hidden className="absolute inset-0 hero-shade" />
-    <div className="relative container mx-auto px-5 md:px-8 py-16 md:py-20">
-      <p className="hero-brand-line font-mono text-xs text-foreground mb-6">MACHINE-FREE | BANGALORE</p>
-      <h1 className="font-medium text-foreground">REBÉL<TM /><br /><span>Not your usual gym.</span></h1>
-      <p className="mt-6 text-base text-foreground max-w-[32ch]">Fitness you actually finish.</p>
-      <p className="mt-3 text-sm text-foreground/85 max-w-[36ch]">Your first rep. Your first handstand. A coach for every next step.</p>
-      <Button asChild variant="secondary" className="rounded-full mt-8 h-11 px-6 bg-foreground text-background hover:bg-foreground/90"><Link to="/booking">Book a free trial →</Link></Button>
+    <div className="hero-remix-content relative container mx-auto px-5 md:px-8">
+      <div className="hero-place-stamp font-mono"><Asterisk aria-hidden/><span>BANGALORE<br/>MACHINE-FREE</span></div>
+      <h1 className="hero-remix-title">REBÉL<TM /><span>Not your<br/>usual gym.</span></h1>
+      <div className="hero-remix-bottom"><div><p className="hero-remix-hook">Fitness you actually finish.</p><p className="hero-remix-detail">Your first rep. Your first handstand.<br/>A coach for every next step.</p><Button asChild variant="secondary" className="hero-remix-cta"><Link to="/booking">Book a free trial <ArrowDownRight className="size-5" aria-hidden/></Link></Button></div><span className="hero-remix-side-note font-mono" aria-hidden>LESS ORDINARY.<br/>MORE YOU.</span></div>
     </div>
   </section>;
 }

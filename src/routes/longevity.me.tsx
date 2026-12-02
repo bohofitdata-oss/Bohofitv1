@@ -28,6 +28,7 @@ import jsPDF from "jspdf";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/longevity/me")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "My REBÉL at 50+ — Member" },

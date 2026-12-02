@@ -4,6 +4,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { METHOD_CHAPTERS } from "@/lib/methodChapters";
 
 export const Route = createFileRoute("/method/$slug")({
+  staticData: { sitemap: false },
   head: ({ params }) => {
     const chapter = METHOD_CHAPTERS.find((c) => c.slug === params.slug);
     const title = chapter ? `${chapter.title} — The REBÉL Method` : "The REBÉL Method";

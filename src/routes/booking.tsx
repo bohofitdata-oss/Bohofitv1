@@ -17,6 +17,7 @@ import { waLink, BOHOFIT_WHATSAPP, bookingConfirmationMessage } from "@/lib/what
 import { useBookingPrefill } from "@/hooks/useBookingPrefill";
 
 export const Route = createFileRoute("/booking")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Book a Free Trial — REBÉL Calisthenics & Strength Gym, HSR Layout Bangalore" },

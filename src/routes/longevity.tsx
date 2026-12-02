@@ -16,6 +16,7 @@ import energyImage from "@/assets/unpause-energy.jpg";
 import nutritionImage from "@/assets/unpause-nutrition.jpg";
 
 export const Route = createFileRoute("/longevity")({
+  staticData: { sitemap: false },
   beforeLoad: () => { throw redirect({ to: "/bohofit", replace: true }); },
   head: () => ({ meta: [
     { title: "UnPause — Strength for perimenopause & menopause | REBÉL" },

@@ -46,6 +46,7 @@ type Booking = {
 };
 
 export const Route = createFileRoute("/admin")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Admin — REBÉL" },

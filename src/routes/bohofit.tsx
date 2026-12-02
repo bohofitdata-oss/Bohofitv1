@@ -28,6 +28,7 @@ import { CLASS_RULEBOOK, ROUTINE_LEVELS } from "@/lib/class-rulebook";
 const ROUTINES = { start: { asset: startRoutine, filename: "REBEL-Level-1-START-Routine.png" }, strength: { asset: strengthRoutine, filename: "REBEL-Level-2-STRENGTH-Routine.png" } };
 
 export const Route = createFileRoute("/bohofit")({
+  staticData: { sitemap: true },
   validateSearch: (search: Record<string, unknown>): { level?: ClassLevel } => {
     const level = search['level'];
     return level === "start" || level === "strength" || level === "unlimited" ? { level } : {};

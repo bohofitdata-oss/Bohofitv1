@@ -57,6 +57,7 @@ const STUDIO_JSON_LD = {
 };
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "REBÉL — Calisthenics & Machine-Free Gym in HSR Layout, Bangalore" },

@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Heart, Calendar, MessageSquareQuote, CheckCircle2 } from "lucide-react";
 
 export const Route = createFileRoute("/family/$token")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "REBÉL — Family progress" },

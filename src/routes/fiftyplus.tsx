@@ -18,6 +18,7 @@ import balanceImage from "@/assets/fiftyplus-balance.jpg";
 import heroPhoto from "@/assets/rebel-fiftyplus-member.webp.asset.json";
 
 export const Route = createFileRoute("/fiftyplus")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "50+ by REBÉL — 1:1 Strength & Mobility Training in HSR Layout, Bangalore" },
     { name: "description", content: "One-to-one, coach-led, joint-friendly strength training for adults 50+ in HSR Layout, Bangalore. Machine-free personal training for mobility, balance and knee or back support." },

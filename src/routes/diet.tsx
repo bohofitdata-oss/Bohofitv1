@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Salad } from "lucide-react";
 
 export const Route = createFileRoute("/diet")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Go REBÉL Diet — Personalized nutrition that actually fits Indian life" },

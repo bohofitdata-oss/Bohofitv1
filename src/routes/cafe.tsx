@@ -5,6 +5,7 @@ import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/cafe")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "REBÉL Café — Food that fuels your workouts" },

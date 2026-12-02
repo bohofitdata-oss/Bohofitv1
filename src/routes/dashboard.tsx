@@ -19,6 +19,7 @@ import { FamilyInvitesCard } from "@/components/FamilyInvitesCard";
 import { CoachQueueCard } from "@/components/CoachQueueCard";
 
 export const Route = createFileRoute("/dashboard")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Your dashboard — REBÉL" },

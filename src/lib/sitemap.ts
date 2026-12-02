@@ -6,9 +6,9 @@ import type { AnyRoute, AnyRouter, ParsedLocation } from "@tanstack/react-router
 
 declare module "@tanstack/react-router" {
   interface StaticDataRouteOption {
-    // Required so every new route makes an explicit sitemap decision.
-    // Fix missing staticData on the route; don't make this optional.
-    sitemap: boolean | "exclude-subtree";
+    // Optional for compatibility with MCP plugin-generated routes, which omit staticData.
+    // Routes without a decision remain excluded; set staticData.sitemap on app routes explicitly.
+    sitemap?: boolean | "exclude-subtree";
   }
 }
 

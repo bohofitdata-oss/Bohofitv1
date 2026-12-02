@@ -134,9 +134,9 @@ function HeroPanel() {
     <IntroVideo />
     <div aria-hidden className="absolute inset-0 hero-shade" />
     <div className="hero-remix-content relative container mx-auto px-5 md:px-8">
-      <div className="hero-place-stamp font-mono"><Asterisk aria-hidden/><span>BANGALORE<br/>MACHINE-FREE</span></div>
+      <div className="hero-place-stamp font-mono"><Asterisk className="size-4 shrink-0" aria-hidden/><span>BANGALORE</span><span className="hero-place-divider" aria-hidden>/</span><span>MACHINE-FREE</span></div>
       <h1 className="hero-remix-title">REBÉL<TM /><span>Not your<br/>usual gym.</span></h1>
-      <div className="hero-remix-bottom"><div><p className="hero-remix-hook">Fitness you actually finish.</p><p className="hero-remix-detail">Your first rep. Your first handstand.<br/>A coach for every next step.</p><Button asChild variant="secondary" className="hero-remix-cta"><Link to="/booking">Book a free trial <ArrowDownRight className="size-5" aria-hidden/></Link></Button></div><span className="hero-remix-side-note font-mono" aria-hidden>LESS ORDINARY.<br/>MORE YOU.</span></div>
+      <div className="hero-remix-bottom"><div><p className="hero-remix-hook">Fitness you actually finish.</p><p className="hero-remix-detail">Your first rep. Your first handstand.<br/>A coach for every next step.</p><Button asChild variant="secondary" className="hero-remix-cta"><Link to="/booking">Book a free trial <ArrowDownRight className="size-5" aria-hidden/></Link></Button></div></div>
     </div>
   </section>;
 }

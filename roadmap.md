@@ -2,9 +2,9 @@
 
 # Opening photo framing and SEO status
 
-- [ ] Rework the opening into a playful REBÉL treatment and show complete level photos.
-- [ ] Review current SEO evidence and explain priorities without changing SEO settings.
-- [ ] Verify phone/desktop appearance, video controls and level entry links.
+- [x] Rework the opening into a playful REBÉL treatment and show complete level photos.
+- [x] Review current SEO evidence and explain priorities without changing SEO settings.
+- [x] Verify phone/desktop appearance, video controls and level entry links.
 
 # Video opening and clear level entry
 

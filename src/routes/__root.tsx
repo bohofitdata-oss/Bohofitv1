@@ -31,6 +31,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "YMF9y0tXrWatxPIT4BH-s_WaiqW2PlBXuovMSypRmLc" },
       { title: "REBÉL — Machine-free gym" },
       { name: "description", content: "Bangalore's coach-led, machine-free training: group classes and one-to-one training for people 50+." },
       { property: "og:type", content: "website" },

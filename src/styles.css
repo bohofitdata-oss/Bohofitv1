@@ -656,7 +656,7 @@
 .level-option { scroll-margin-top: 100px; }
 @media(min-width:768px) {
   .hero-remix-content { padding-block: 110px 60px; }
-  .hero-place-stamp { font-size: 11px; }
+  .hero-place-stamp { font-size: 11px; margin-bottom: 30px; }
   .video-intro .hero-remix-title { font-size: 112px; }
   .video-intro .hero-remix-title > span { font-size: 54px; }
   .training-entry { padding-block: 72px; }

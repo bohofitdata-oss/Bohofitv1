@@ -17,6 +17,8 @@ export const prepareGroupCheckout = createServerFn({ method: "POST" })
     const plan = getGroupPlan(data.planId);
     const { GENERAL_FITNESS_TERMS } = await import("@/components/GeneralFitnessTerms");
     if (!GENERAL_FITNESS_TERMS.every(term => data.terms.includes(term.key))) throw new Error("Please accept every membership term.");
+    const { issueCheckoutToken } = await import("./checkout-auth.server");
+    const { checkoutToken, checkoutTokenHash, checkoutExpiresAt } = issueCheckoutToken();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     // Retain the existing booking schema and mark_booking_paid flow. The marker binds
     // the server catalogue plan to this booking without changing legacy plan enums.
@@ -24,8 +26,10 @@ export const prepareGroupCheckout = createServerFn({ method: "POST" })
       name: data.name, phone: data.phone, email: data.email, age: data.age, city: data.city,
       program: "group_classes", plan: null, mode: "offline", is_trial: false,
       rules_accepted: true, payment_status: "pending", status: "new",
+      checkout_token_hash: checkoutTokenHash,
+      checkout_expires_at: checkoutExpiresAt,
       goal: `${groupBookingMarker(plan.id)}\nMembership: ${plan.months} months.\nAccepted terms: ${data.terms.join(", ")}\nJoining rules: ${JOINING_RULES.join("\n")}`,
     }).select("id").single();
     if (error || !booking) throw new Error("We couldn't save your membership request. Please try again.");
-    return { bookingId: booking.id, planId: plan.id, amountInr: plan.price };
+    return { bookingId: booking.id, planId: plan.id, amountInr: plan.price, checkoutToken };
   });

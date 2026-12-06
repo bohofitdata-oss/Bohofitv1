@@ -56,8 +56,11 @@ export type Database = {
       bookings: {
         Row: {
           age: number | null
+          checkout_expires_at: string | null
+          checkout_token_hash: string | null
           city: string | null
           created_at: string
+          created_by: string | null
           email: string | null
           goal: string | null
           health_conditions: string[]
@@ -70,6 +73,7 @@ export type Database = {
           plan: string | null
           primary_slot: string | null
           program: string
+          razorpay_order_id: string | null
           reschedule_count: number
           rules_accepted: boolean
           secondary_slot: string | null
@@ -78,8 +82,11 @@ export type Database = {
         ComputedFields: never
         Insert: {
           age?: number | null
+          checkout_expires_at?: string | null
+          checkout_token_hash?: string | null
           city?: string | null
           created_at?: string
+          created_by?: string | null
           email?: string | null
           goal?: string | null
           health_conditions?: string[]
@@ -92,6 +99,7 @@ export type Database = {
           plan?: string | null
           primary_slot?: string | null
           program: string
+          razorpay_order_id?: string | null
           reschedule_count?: number
           rules_accepted?: boolean
           secondary_slot?: string | null
@@ -99,8 +107,11 @@ export type Database = {
         }
         Update: {
           age?: number | null
+          checkout_expires_at?: string | null
+          checkout_token_hash?: string | null
           city?: string | null
           created_at?: string
+          created_by?: string | null
           email?: string | null
           goal?: string | null
           health_conditions?: string[]
@@ -113,6 +124,7 @@ export type Database = {
           plan?: string | null
           primary_slot?: string | null
           program?: string
+          razorpay_order_id?: string | null
           reschedule_count?: number
           rules_accepted?: boolean
           secondary_slot?: string | null
@@ -1904,6 +1916,10 @@ export type Database = {
         Returns: boolean
       }
       increment_slot_count: { Args: { _slot_id: string }; Returns: undefined }
+      is_own_booking: {
+        Args: { _created_by: string; _email: string; _phone: string }
+        Returns: boolean
+      }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       mark_booking_paid: {
         Args: { _booking_id: string; _razorpay_payment_id: string }

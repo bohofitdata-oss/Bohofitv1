@@ -43,6 +43,7 @@ function loadRazorpay(): Promise<boolean> {
 
 export interface PaymentScreenProps {
   bookingId: string;
+  checkoutToken: string;
   amountInr: number;
   programLabel: string;
   planLabel?: string | null;
@@ -52,7 +53,7 @@ export interface PaymentScreenProps {
   groupPlanId: string;
 }
 
-export function PaymentScreen({ bookingId, amountInr, programLabel, planLabel, slotLabel, customer, onPaid, groupPlanId }: PaymentScreenProps) {
+export function PaymentScreen({ bookingId, checkoutToken, amountInr, programLabel, planLabel, slotLabel, customer, onPaid, groupPlanId }: PaymentScreenProps) {
   const createOrder = useServerFn(createRazorpayOrder);
   const verifyPayment = useServerFn(verifyRazorpayPayment);
   const [busy, setBusy] = useState(false);
@@ -65,7 +66,7 @@ export function PaymentScreen({ bookingId, amountInr, programLabel, planLabel, s
     try {
       const ok = await loadRazorpay();
       if (!ok) throw new Error("Could not load Razorpay");
-      const order = await createOrder({ data: { bookingId, amountPaise: amountInr * 100, groupPlanId } });
+      const order = await createOrder({ data: { bookingId, checkoutToken, amountPaise: amountInr * 100, groupPlanId } });
       const Razorpay = window.Razorpay;
       if (!Razorpay) throw new Error("Could not load Razorpay");
       const rzp = new Razorpay({
@@ -82,6 +83,7 @@ export function PaymentScreen({ bookingId, amountInr, programLabel, planLabel, s
             await verifyPayment({
               data: {
                 bookingId,
+                checkoutToken,
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,

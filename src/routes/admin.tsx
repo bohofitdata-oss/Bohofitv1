@@ -63,6 +63,7 @@ export const Route = createFileRoute("/admin")({
 function AdminPage() {
   const navigate = useNavigate();
   const [allowed, setAllowed] = useState<boolean | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [counts, setCounts] = useState({ leads: 0, users: 0, subs: 0, bookings: 0 });
@@ -76,9 +77,11 @@ function AdminPage() {
       }
       const userEmail = sess.session.user.email ?? "";
       const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", sess.session.user.id);
+      const adminRole = ADMIN_EMAILS.includes(userEmail) || (roles?.some((r) => r.role === "admin") ?? false);
       const ok =
-        ADMIN_EMAILS.includes(userEmail) ||
+        adminRole ||
         (roles?.some((r) => r.role === "admin" || r.role === "coach") ?? false);
+      setIsAdmin(adminRole);
       setAllowed(ok);
       if (!ok) return;
 
@@ -188,10 +191,14 @@ function AdminPage() {
                     <td className="px-4 py-3 whitespace-nowrap">{b.primary_slot ?? "—"}{b.secondary_slot ? <div className="text-[11px] text-muted-foreground">2nd: {b.secondary_slot}</div> : null}</td>
                     <td className="px-4 py-3">{b.mode ?? "—"}</td>
                     <td className="px-4 py-3">
-                      <select value={b.payment_status} onChange={(e) => updateBookingStatus(b.id, { payment_status: e.target.value })} className="bg-background border border-border rounded-md px-2 py-1 text-xs">
-                        <option value="pending">pending</option>
-                        <option value="paid">paid</option>
-                      </select>
+                      {isAdmin ? (
+                        <select value={b.payment_status} onChange={(e) => updateBookingStatus(b.id, { payment_status: e.target.value })} className="bg-background border border-border rounded-md px-2 py-1 text-xs">
+                          <option value="pending">pending</option>
+                          <option value="paid">paid</option>
+                        </select>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">{b.payment_status}</span>
+                      )}
                     </td>
                     <td className="px-4 py-3">
                       <select value={b.status} onChange={(e) => updateBookingStatus(b.id, { status: e.target.value })} className="bg-background border border-border rounded-md px-2 py-1 text-xs">

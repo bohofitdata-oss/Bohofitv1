@@ -1,5 +1,13 @@
 # Agent integrations
 
+# Selected checkout, slot, booking and milestone security fixes
+
+- [x] Bind Razorpay order creation and verification to a per-booking hashed checkout token, single persisted order ID, and strictly captured payment status.
+- [x] Hide locked slots in public slot-availability RPCs while keeping staff access.
+- [x] Require active, unexpired membership or subscription for the full milestone guide.
+- [x] Prevent staff self-bookings in slot_bookings and block coaches or self-owners from marking bookings paid.
+- [x] Run tests, verify build log and live database policies, and mark only the nine selected findings as fixed.
+
 # Selected score-permission security fixes
 
 - [x] Prevent administrator self-writes to progress scores and staff self-writes to nutrition scores, leaving other permissions unchanged.

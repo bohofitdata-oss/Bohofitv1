@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { STUDIO_ADDRESS, STUDIO_HOURS, APPOINTMENT_NOTE } from "@/lib/site-facts";
 const FAQS = [
-  { q: "Looking for a gym near you in HSR Layout?", a: "Find REBÉL on 24th Main, Sector 2, HSR Layout, Bangalore. We offer calisthenics, weightlifting, yoga, Pilates and spin group classes. Start with a free trial." },
+  { q: "Looking for a gym or fitness centre near you in HSR Layout?", a: "Find REBÉL on 24th Main, Sector 2, HSR Layout, Bangalore. Our coach-led fitness centre offers calisthenics, weightlifting, yoga, Pilates and spin group classes. Start with a free trial." },
   { q: "What is calisthenics?", a: "Strength training using your bodyweight. Start with coached basics in Level 1. Level 2 builds towards handstands, L-sits and lever skills." },
   { q: "Do I have to buy personal training?", a: "No. Coach guidance is included in your group membership. There is no paid-PT upsell or pressure to buy supplements." },
   { q: "What does machine-free mean?", a: "Bodyweight, free weights, kettlebells and resistance bands. Real movement, with a coach beside you." },

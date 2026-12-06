@@ -61,8 +61,8 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "REBÉL — Calisthenics & Machine-Free Gym in HSR Layout, Bangalore" },
-      { name: "description", content: "Find your level at REBÉL in HSR Layout, Bangalore. Beginner and advanced calisthenics, strength, yoga, Pilates and spin classes. Book a free trial." },
-      { name: "keywords", content: "calisthenics gym Bangalore, calisthenics Bangalore, gym in HSR Layout, machine-free gym Bangalore, group fitness classes HSR Layout, weightlifting classes Bangalore, yoga spin pilates HSR Layout, functional strength training Bangalore, 50+ fitness Bangalore, gym near me, calisthenics gym near me, fitness center near me, Pilates center near me, yoga center near me, beginner friendly gym Bangalore, advanced calisthenics HSR Layout" },
+      { name: "description", content: "Looking for a fitness centre near me? Try REBÉL in HSR Layout, Bangalore: coached calisthenics, strength, yoga, Pilates and spin. Book a free trial." },
+      { name: "keywords", content: "calisthenics gym Bangalore, calisthenics Bangalore, gym in HSR Layout, machine-free gym Bangalore, group fitness classes HSR Layout, weightlifting classes Bangalore, yoga spin pilates HSR Layout, functional strength training Bangalore, 50+ fitness Bangalore, gym near me, calisthenics gym near me, fitness centre near me, fitness centre HSR Layout, fitness center near me, Pilates center near me, yoga center near me, beginner friendly gym Bangalore, advanced calisthenics HSR Layout" },
       { property: "og:title", content: "REBÉL — Calisthenics & Machine-Free Gym in Bangalore" },
       { property: "og:description", content: "Beginner to advanced. Coach-led calisthenics, strength, yoga, Pilates and spin in HSR Layout, Bangalore. Guidance included — no paid-PT upsell." },
       { name: "twitter:title", content: "REBÉL — Calisthenics & Machine-Free Gym in Bangalore" },

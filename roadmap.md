@@ -1,5 +1,11 @@
 # Agent integrations
 
+# Search Console and fitness centre keyword
+
+- [x] Confirm the published verification tag, verified property access and Google's live sitemap status.
+- [x] Add fitness centre near me and HSR Layout wording to homepage metadata and the existing FAQ.
+- [x] Verify the updated homepage metadata and phone FAQ; keyword changes are ready to publish.
+
 # Opening photo framing and SEO status
 
 - [x] Rework the opening into a playful REBÉL treatment and show complete level photos.

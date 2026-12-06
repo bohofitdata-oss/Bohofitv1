@@ -1,5 +1,11 @@
 # Agent integrations
 
+# Selected score-permission security fixes
+
+- [x] Prevent administrator self-writes to progress scores and staff self-writes to nutrition scores, leaving other permissions unchanged.
+- [x] Verify live policies and isolated permission tests; update only the two selected findings (55 tests passed).
+- [x] Read dashboard progression/nutrition cards, admin leaderboard, member progress tool, authenticated recalculation, and its database function/guard; reads remain allowed and automatic scores are server-derived. No other findings or existing records changed.
+
 # Search Console and fitness centre keyword
 
 - [x] Confirm the published verification tag, verified property access and Google's live sitemap status.

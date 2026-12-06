@@ -18,4 +18,5 @@
 - Keep class operating rules and routine-level mapping in the browser-safe class-rulebook catalogue with tests; display changes must not alter membership terms or scheduling.
 - Keep public Google review excerpts in a dated browser-safe snapshot with original wording and source link; one-off imports must not expose account data or require runtime credentials.
 - Run progress score recalculation and consultation slot availability through server functions backed by service-only RPCs, with `attachSupabaseAuth` registered in `src/start.ts`; this avoids exposing `SECURITY DEFINER` reads to browser clients.
+- Enforce staff no-self-write rules for progress and nutrition scores in database policies, and test the applied migration in isolated PostgreSQL; administrators must not bypass the coach restriction.
 - Keep sitemap inclusion explicit via `staticData.sitemap` on app routes (optional on `StaticDataRouteOption` for MCP plugin-generated routes, which stay untouched and excluded) and serve `/sitemap.xml` from `src/routes/sitemap[.]xml.ts` using `https://bearebel.in`.

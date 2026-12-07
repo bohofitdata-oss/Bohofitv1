@@ -32,6 +32,7 @@ export function SiteHeader() {
         <Link to="/" aria-label="REBÉL home">{logo}</Link>
         <nav aria-label="Main navigation" className="hidden md:flex gap-10">
           {NAV_LINKS.map(l => <a key={l.href} href={`/${l.href}`} onClick={e => handleAnchor(e, l.href)} className="nav-underline text-foreground/90 hover:text-storefront text-[15px] font-medium transition-colors">{l.label}</a>)}
+          <Link to="/my-plan" className="nav-underline text-foreground/90 hover:text-storefront text-[15px] font-medium transition-colors">Get your plan</Link>
         </nav>
         <div className="flex gap-3 items-center">
           <Button asChild className="hidden sm:inline-flex rounded-full px-5 h-9 text-xs"><Link to="/booking">Speak with us</Link></Button>
@@ -43,6 +44,7 @@ export function SiteHeader() {
       <div className="flex items-center justify-between h-20 px-5"><Link to="/" onClick={() => setMenuOpen(false)} aria-label="REBÉL home">{logo}</Link><Button variant="ghost" size="icon" autoFocus onClick={() => setMenuOpen(false)} aria-label="Close menu"><X /></Button></div>
       <nav className="flex-1 flex flex-col items-center justify-center gap-10">
         {NAV_LINKS.map(l => <a key={l.href} href={`/${l.href}`} onClick={e => handleAnchor(e, l.href)} className="font-display text-2xl text-foreground">{l.label}</a>)}
+        <Link to="/my-plan" onClick={() => setMenuOpen(false)} className="font-display text-2xl text-foreground">Get your plan</Link>
         <Button asChild className="rounded-full mt-6 px-8"><Link to="/booking" onClick={() => setMenuOpen(false)}>Speak with us</Link></Button>
       </nav>
     </div>}

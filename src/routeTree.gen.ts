@@ -21,6 +21,7 @@ import { Route as DietRouteImport } from './routes/diet'
 import { Route as FiftyplusRouteImport } from './routes/fiftyplus'
 import { Route as LongevityRouteImport } from './routes/longevity'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as MyPlanRouteImport } from './routes/my-plan'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -91,6 +92,11 @@ const LongevityRoute = LongevityRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyPlanRoute = MyPlanRouteImport.update({
+  id: '/my-plan',
+  path: '/my-plan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -165,6 +171,7 @@ export interface FileRoutesByFullPath {
   '/fiftyplus': typeof FiftyplusRoute
   '/longevity': typeof LongevityRouteWithChildren
   '/mcp': typeof McpRoute
+  '/my-plan': typeof MyPlanRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/fiftyplus': typeof FiftyplusRoute
   '/longevity': typeof LongevityRouteWithChildren
   '/mcp': typeof McpRoute
+  '/my-plan': typeof MyPlanRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -215,6 +223,7 @@ export interface FileRoutesById {
   '/fiftyplus': typeof FiftyplusRoute
   '/longevity': typeof LongevityRouteWithChildren
   '/mcp': typeof McpRoute
+  '/my-plan': typeof MyPlanRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -242,6 +251,7 @@ export interface FileRouteTypes {
     | '/fiftyplus'
     | '/longevity'
     | '/mcp'
+    | '/my-plan'
     | '/privacy'
     | '/sitemap.xml'
     | '/.mcp/list-tools'
@@ -266,6 +276,7 @@ export interface FileRouteTypes {
     | '/fiftyplus'
     | '/longevity'
     | '/mcp'
+    | '/my-plan'
     | '/privacy'
     | '/sitemap.xml'
     | '/.mcp/list-tools'
@@ -291,6 +302,7 @@ export interface FileRouteTypes {
     | '/fiftyplus'
     | '/longevity'
     | '/mcp'
+    | '/my-plan'
     | '/privacy'
     | '/sitemap.xml'
     | '/.mcp/list-tools'
@@ -317,6 +329,7 @@ export interface RootRouteChildren {
   FiftyplusRoute: typeof FiftyplusRoute
   LongevityRoute: typeof LongevityRouteWithChildren
   McpRoute: typeof McpRoute
+  MyPlanRoute: typeof MyPlanRoute
   PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
@@ -411,6 +424,13 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-plan': {
+      id: '/my-plan'
+      path: '/my-plan'
+      fullPath: '/my-plan'
+      preLoaderRoute: typeof MyPlanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -530,6 +550,7 @@ const rootRouteChildren: RootRouteChildren = {
   FiftyplusRoute: FiftyplusRoute,
   LongevityRoute: LongevityRouteWithChildren,
   McpRoute: McpRoute,
+  MyPlanRoute: MyPlanRoute,
   PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,

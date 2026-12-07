@@ -36,6 +36,13 @@
       "when": 1796531678268,
       "tag": "0004_harden_checkout_slots_bookings_and_milestones",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796669743167,
+      "tag": "0005_create_plan_leads",
+      "breakpoints": true
     }
   ]
 }

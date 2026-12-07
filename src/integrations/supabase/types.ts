@@ -1466,6 +1466,34 @@ export type Database = {
           },
         ]
       }
+      plan_leads: {
+        Row: {
+          answers: Json | null
+          created_at: string
+          id: string
+          name: string | null
+          phone: string | null
+          total_weeks: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: Json | null
+          created_at?: string
+          id?: string
+          name?: string | null
+          phone?: string | null
+          total_weeks?: number | null
+        }
+        Update: {
+          answers?: Json | null
+          created_at?: string
+          id?: string
+          name?: string | null
+          phone?: string | null
+          total_weeks?: number | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           age: number | null

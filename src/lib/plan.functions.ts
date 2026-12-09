@@ -11,7 +11,9 @@ const answersSchema = z.object({
   likesZumba: z.boolean().optional(),
   age45plus: z.boolean().optional(),
   pain: z.boolean().optional(),
-});
+  membershipLevel: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  months: z.number().int(),
+}).refine((a) => (a.membershipLevel === 3 ? [1, 6, 12] : [2, 3, 4, 12]).includes(a.months), "Choose a membership length offered for that level.");
 const inputSchema = z.object({ answers: answersSchema, name: z.string().max(200).optional(), phone: z.string().max(40).optional() });
 
 export const buildMyPlan = createServerFn({ method: "POST" })

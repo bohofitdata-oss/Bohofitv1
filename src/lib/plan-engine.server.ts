@@ -14,12 +14,17 @@ export interface PlanInput {
   likesZumba?: boolean;     // Zumba is opt-in
   age45plus?: boolean;
   pain?: boolean;           // current pain or injury
+  membershipLevel?: MembershipLevel; // 1 = START, 2 = STRENGTH, 3 = UNLIMITED (all formats)
+  months?: number;          // membership length; the plan runs for exactly this long
 }
+export type MembershipLevel = 1 | 2 | 3;
 
 export interface Session { day: string; format: string; category: string; level: 1 | 2; alternatives: string[] }
 export interface Week { week: number; phase: string; level: 1 | 2; why: string; sessions: Session[] }
 export interface Plan {
   startLevel: 1 | 2;
+  membershipLevel: MembershipLevel;
+  months: number;
   totalWeeks: number;
   weeks: Week[];
   notes: string[];
@@ -33,10 +38,12 @@ const F = {
   pilates:           { name: "Pilates",               cat: "M", level: 1, hard: false },
   spin:              { name: "Spin",                  cat: "C", level: 1, hard: false },
   zumba:             { name: "Zumba",                 cat: "C", level: 1, hard: false },
+  spin_strength:     { name: "Spin + Strength",       cat: "C", level: 1, hard: true },
   weightlifting_1:   { name: "Weightlifting Level 1", cat: "S", level: 1, hard: true },
   calisthenics_1:    { name: "Calisthenics Level 1",  cat: "K", level: 1, hard: true },
   weightlifting_2:   { name: "Weightlifting Level 2", cat: "S", level: 2, hard: true },
   calisthenics_2:    { name: "Calisthenics Level 2",  cat: "K", level: 2, hard: true },
+  acro_calisthenics: { name: "Acrobatic Calisthenics", cat: "K", level: 2, hard: true },
   hybrid:            { name: "Hybrid Conditioning",   cat: "C", level: 2, hard: true },
   advanced_mobility: { name: "Advanced Mobility",     cat: "M", level: 2, hard: false },
 } as const;
@@ -44,13 +51,19 @@ type FId = keyof typeof F;
 
 const CAT_LABEL: Record<Cat, string> = { M: "Mobility", C: "Cardio", S: "Strength & Lift", K: "Skills" };
 const AVOID_MAP: Record<AvoidId, FId[]> = {
-  yoga: ["yoga"], pilates: ["pilates"], spin: ["spin"], zumba: ["zumba"],
+  yoga: ["yoga"], pilates: ["pilates"], spin: ["spin", "spin_strength"], zumba: ["zumba"],
   weightlifting: ["weightlifting_1", "weightlifting_2"], calisthenics: ["calisthenics_1", "calisthenics_2"],
 };
 const POOL: Record<1 | 2, Record<Cat, FId[]>> = {
-  1: { M: ["yoga", "pilates"], C: ["spin", "zumba"], S: ["weightlifting_1"], K: ["calisthenics_1"] },
-  2: { M: ["advanced_mobility"], C: ["hybrid"], S: ["weightlifting_2"], K: ["calisthenics_2"] },
+  // Level 1 START: Yoga, Mat Pilates, Weightlifting L1, Calisthenics L1, Spin, Spin + Strength
+  1: { M: ["yoga", "pilates"], C: ["spin", "spin_strength"], S: ["weightlifting_1"], K: ["calisthenics_1"] },
+  // Level 2 STRENGTH: Weightlifting L2, Calisthenics L2, Acrobatic Calisthenics, Hybrid Conditioning (no mobility classes)
+  2: { M: [], C: ["hybrid"], S: ["weightlifting_2"], K: ["calisthenics_2", "acro_calisthenics"] },
 };
+// Level 3 UNLIMITED: every format. Its Level 2 phases still keep Yoga/Pilates and Spin options.
+const POOL3: Record<Cat, FId[]> = { M: ["yoga", "pilates"], C: ["hybrid", "spin_strength", "spin"], S: ["weightlifting_2", "weightlifting_1"], K: ["calisthenics_2", "acro_calisthenics"] };
+export const MEMBERSHIP_MONTHS: Record<MembershipLevel, number[]> = { 1: [2, 3, 4, 12], 2: [2, 3, 4, 12], 3: [1, 6, 12] };
+export const weeksForMonths = (m: number) => Math.round((m * 52) / 12);
 // if a whole category is ruled out, fill the slot from the next category in line
 const FALLBACK: Record<Cat, Cat[]> = { M: ["C", "S"], C: ["S", "K"], S: ["K", "C"], K: ["S", "C"] };
 
@@ -79,6 +92,9 @@ const LEVEL2_READY = [
   "You finish your classes feeling challenged, not wrecked.",
 ];
 // --------------------------------------
+
+const L2_BASE = { key: "l2base", label: "Level 2 Base", why: "Settle into heavier lifts and harder skills before the volume goes up.", seq: ["S","K","C","S","K","C"] as Cat[] };
+const BUILD = { key: "build", label: "Build", why: "Same formats, more load and harder progressions each block.", seq: ["S","M","K","C","S","K"] as Cat[] };
 
 function phasesFor(i: PlanInput): Phase[] {
   const slow = i.age45plus ? 1 : 0;
@@ -117,24 +133,25 @@ export function buildPlan(input: PlanInput): Plan {
   const noted = new Set<string>();
   const note = (k: string, t: string) => { if (!noted.has(k)) { noted.add(k); notes.push(t); } };
 
+  const member: MembershipLevel = input.membershipLevel ?? 3;
+  const months = MEMBERSHIP_MONTHS[member].includes(input.months ?? 0) ? input.months! : MEMBERSHIP_MONTHS[member][0];
+  const total = weeksForMonths(months);
+  const poolOf = (lvl: 1 | 2): Record<Cat, FId[]> => member === 1 ? POOL[1] : member === 2 ? POOL[2] : lvl === 1 ? POOL[1] : POOL3;
   const allowed = (lvl: 1 | 2, c: Cat, strictZumba = true): FId[] =>
-    POOL[lvl][c].filter((f) => !avoided.has(f) && !(strictZumba && f === "zumba" && !zumbaOk));
+    poolOf(lvl)[c].filter((f) => !avoided.has(f) && !(strictZumba && f === "zumba" && !zumbaOk));
 
   // pick a format for a category, with friendly fallbacks
   const rot: Record<string, number> = {};
   const pick = (lvl: 1 | 2, c: Cat): FId | null => {
     let opts = allowed(lvl, c);
-    if (!opts.length && c === "C" && lvl === 1 && !avoided.has("zumba")) {
-      opts = ["zumba"];
-      note("zumba-sub", "Spin isn't your thing, so your cardio days are Zumba, our other cardio class.");
-    }
-    if (!opts.length && lvl === 2) opts = allowed(1, c); // fall back to the Level 1 version
+    if (!opts.length && lvl === 2 && member === 3) opts = allowed(1, c); // Unlimited may fall back to the Level 1 version
     if (!opts.length) {
       for (const fc of FALLBACK[c]) {
         const o = allowed(lvl, fc, false);
         if (o.length) {
-          if (c === "M") note("no-mob", "No yoga or Pilates for you. Those days move to our cardio classes, and coaches cover mobility in every warm-up.");
-          if (c === "C") note("no-cardio", "No Spin or Zumba for you. Every Weightlifting class ends with a 7-10 minute cardio finisher, so your heart still gets its work.");
+          if (c === "M" && member === 2) note("l2-mob", "Level 2 has no separate mobility classes, so those days go to conditioning and coaches build mobility into every warm-up.");
+          else if (c === "M") note("no-mob", "No yoga or Pilates for you. Those days move to our cardio classes, and coaches cover mobility in every warm-up.");
+          if (c === "C") note("no-cardio", "No Spin for you. Every Weightlifting class ends with a 7-10 minute cardio finisher, so your heart still gets its work.");
           if (c === "S") note("no-lift", "No weightlifting for you. Calisthenics builds strength with your own body weight instead.");
           if (c === "K") note("no-cali", "No calisthenics for you. Those days go to weightlifting.");
           return pick(lvl, fc);
@@ -150,13 +167,29 @@ export function buildPlan(input: PlanInput): Plan {
   if (avoided.has("pilates") && !avoided.has("yoga")) note("pilates", "Skipping Pilates. Yoga takes those days, for the same flexibility and control.");
   if (input.pain) note("pain", "You mentioned pain. Before you train hard, take our free physio assessment so we can plan around it.");
 
-  const phases = phasesFor(input);
+  // Phases follow the membership: Level 1 stays in Level 1 formats, Level 2 stays in Level 2, Unlimited moves from Level 1 into Level 2.
+  const lvl2Phase: Phase = { key: "level2", label: P.level2.label, why: P.level2.why, weeks: 4, level: 2, seq: [...P.level2.seq] as Cat[] };
+  let phases: Phase[];
+  if (member === 2) {
+    phases = [{ ...L2_BASE, weeks: 3, level: 2 }];
+    if (input.experience === "new" || input.experience === "returning")
+      note("l2-new", "Level 2 is for people who already train regularly. If you're new or coming back, Level 1 START is the safer place to begin.");
+  } else {
+    phases = phasesFor(input);
+    if (member === 3) {
+      // keep at least a third of the membership in Level 2 formats
+      const keep = Math.max(1, total - Math.max(2, Math.round(total / 3)));
+      let used = 0; phases = phases.map((ph) => { const wks = Math.max(0, Math.min(ph.weeks, keep - used)); used += wks; return { ...ph, weeks: wks }; }).filter((ph) => ph.weeks > 0);
+    }
+  }
+  const repeat: Phase = member === 1 ? { ...BUILD, weeks: 4, level: 1 } : lvl2Phase;
   const weeks: Week[] = [];
   let w = 0;
-  const lvl2Phase: Phase = { key: "level2", label: P.level2.label, why: P.level2.why, weeks: 2, level: 2, seq: [...P.level2.seq] as Cat[] };
+  const seqPhases: Phase[] = [...phases];
+  while (seqPhases.reduce((n, ph) => n + ph.weeks, 0) < total) seqPhases.push(repeat);
 
-  for (const ph of [...phases, lvl2Phase]) {
-    for (let i = 0; i < ph.weeks; i++) {
+  for (const ph of seqPhases) {
+    for (let i = 0; i < ph.weeks && w < total; i++) {
       w++;
       let cats = applyGoal(ph.seq, input.goal, ph.key).slice(0, days);
       // 2-day members in the Skills phase alternate lifting and calisthenics week to week
@@ -176,9 +209,10 @@ export function buildPlan(input: PlanInput): Plan {
         sessions: ordered.map((f, idx) => {
           const c = F[f].cat as Cat;
           const L = F[f].level as 1 | 2;
-          const extra: FId[] = c === "M" && L === 1 ? ["spin"] : c === "S" ? [POOL[L].K[0]] : c === "K" ? [POOL[L].S[0]] : [];
-          const alts = [...POOL[L][c], ...extra]
-            .filter((a) => a !== f && !avoided.has(a)).map((a) => F[a].name);
+          const pool = poolOf(ph.level);
+          const extra: FId[] = c === "M" ? [pool.C[0]] : c === "S" ? [pool.K[0]] : c === "K" ? [pool.S[0]] : [];
+          const alts = [...new Set([...pool[c], ...extra])]
+            .filter((a) => !!a && a !== f && !avoided.has(a)).map((a) => F[a].name);
           return { day: dayNames[idx], format: F[f].name, category: CAT_LABEL[c], level: F[f].level as 1 | 2, alternatives: alts };
         }),
       });
@@ -190,11 +224,13 @@ export function buildPlan(input: PlanInput): Plan {
   if (!weeks.some((x) => x.sessions.length)) notes.push("You've ruled out every class we run. Message us and a coach will build your week with you.");
 
   return {
-    startLevel: 1,
+    startLevel: member === 2 ? 2 : 1,
+    membershipLevel: member,
+    months,
     totalWeeks: weeks.length,
     weeks,
     notes,
-    level2Ready: LEVEL2_READY,
+    level2Ready: member === 1 ? LEVEL2_READY : [],
     routeToPhysio: !!input.pain,
   };
 }

@@ -10,9 +10,9 @@ export const Route = createFileRoute("/my-plan")({
   staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "Find your plan | REBÉL Bangalore" },
-    { name: "description", content: "Answer six quick questions and get your first weeks of classes at REBÉL, HSR Layout, Bangalore." },
+    { name: "description", content: "Answer a few quick questions and get a class plan for your full membership of classes at REBÉL, HSR Layout, Bangalore." },
     { property: "og:title", content: "Find your plan | REBÉL" },
-    { property: "og:description", content: "Six quick questions. Your first weeks at REBÉL, built around you." },
+    { property: "og:description", content: "A plan for your level and your full membership, built around you." },
   ] }),
   component: MyPlanPage,
 });
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/my-plan")({
 type Experience = "new" | "returning" | "some" | "gym";
 type Goal = "lose_weight" | "strength" | "flexibility" | "overall" | "skills";
 type AvoidId = "yoga" | "pilates" | "spin" | "zumba" | "weightlifting" | "calisthenics";
-interface Answers { experience?: Experience; daysPerWeek?: number; goal?: Goal; avoid: AvoidId[]; likesZumba?: boolean; age45plus: boolean; pain: boolean }
+interface Answers { experience?: Experience; daysPerWeek?: number; goal?: Goal; avoid: AvoidId[]; likesZumba?: boolean; age45plus: boolean; pain: boolean; membershipLevel?: 1 | 2 | 3; months?: number }
 
 const EXP: { v: Experience; l: string; short: string }[] = [
   { v: "new", l: "Never worked out", short: "new to training" },
@@ -37,7 +37,12 @@ const GOALS: { v: Goal; l: string; short: string }[] = [
 ];
 const AVOID: { v: AvoidId; l: string }[] = [
   { v: "yoga", l: "Yoga" }, { v: "pilates", l: "Pilates" }, { v: "spin", l: "Spin" },
-  { v: "zumba", l: "Zumba" }, { v: "weightlifting", l: "Weightlifting" }, { v: "calisthenics", l: "Calisthenics" },
+  { v: "weightlifting", l: "Weightlifting" }, { v: "calisthenics", l: "Calisthenics" },
+];
+const LEVELS: { v: 1 | 2 | 3; l: string; d: string; months: number[] }[] = [
+  { v: 1, l: "Level 1 START™", d: "Yoga, Mat Pilates, Weightlifting L1, Calisthenics L1, Spin, Spin + Strength", months: [2, 3, 4, 12] },
+  { v: 2, l: "Level 2 STRENGTH™", d: "Weightlifting L2, Calisthenics L2, Acrobatic Calisthenics, Hybrid Conditioning", months: [2, 3, 4, 12] },
+  { v: 3, l: "Level 3 REBÉL UNLIMITED™", d: "Every Level 1 and Level 2 format", months: [1, 6, 12] },
 ];
 const WA = "918100265630";
 const PHYSIO = "https://ouchhh.lovable.app";
@@ -60,12 +65,11 @@ function MyPlanPage() {
       try { setData(await build({ data: d as never })); } catch { setError(true); } finally { setPending(false); }
     },
   };
-  const skipZumba = a.avoid.includes("zumba");
-  const steps = skipZumba ? [0, 1, 2, 3, 5] : [0, 1, 2, 3, 4, 5];
+  const steps = [0, 4, 1, 2, 3, 5];
   const pos = steps.indexOf(step);
   const next = () => setStep(steps[pos + 1]);
   const back = () => setStep(steps[Math.max(0, pos - 1)]);
-  const submit = (extra?: { name: string; phone: string }) => run.mutate({ answers: { ...a, likesZumba: skipZumba ? false : a.likesZumba }, ...extra });
+  const submit = (extra?: { name: string; phone: string }) => run.mutate({ answers: { ...a, likesZumba: false }, ...extra });
   const restart = () => { setA({ avoid: [], age45plus: false, pain: false }); setStep(0); run.reset(); };
 
   if (run.isPending && !run.data) return <Shell><div className="py-32 text-center"><div className="mx-auto mb-6 size-10 animate-spin rounded-full border-2 border-storefront border-t-transparent" /><p className="font-display text-2xl">Building your week…</p></div></Shell>;
@@ -92,7 +96,14 @@ function MyPlanPage() {
       <div className="flex flex-wrap justify-center gap-3">{AVOID.map(o => { const on = a.avoid.includes(o.v); return <button key={o.v} aria-pressed={on} className={cn(pill, "py-3", on && pillOn)} onClick={() => setA({ ...a, avoid: on ? a.avoid.filter(x => x !== o.v) : [...a.avoid, o.v] })}>{o.l}</button>; })}</div>
       <button className="mt-6 mx-auto rounded-full bg-storefront px-10 py-4 font-semibold text-white" onClick={next}>{a.avoid.length ? "Next" : "Skip"}</button>
     </Q>}
-    {step === 4 && <Q title="Up for Zumba some days?"><div className="flex justify-center gap-3">{[true, false].map(v => <button key={String(v)} className={cn(pill, "min-w-32", a.likesZumba === v && pillOn)} onClick={() => { setA({ ...a, likesZumba: v }); next(); }}>{v ? "Yes" : "No"}</button>)}</div></Q>}
+    {step === 4 && <Q title="Which membership are you planning?" sub="Your plan only uses the classes in that level and runs for the full membership.">
+      {LEVELS.map(o => <button key={o.v} className={cn(pill, "text-left", a.membershipLevel === o.v && pillOn)} onClick={() => setA({ ...a, membershipLevel: o.v, months: o.months.includes(a.months ?? 0) ? a.months : undefined })}>
+        <span className="block">{o.l}</span><span className="mt-1 block text-sm text-muted-foreground">{o.d}</span>
+      </button>)}
+      {a.membershipLevel && <div className="mt-4"><p className="mb-3 text-muted-foreground">How long?</p><div className="flex flex-wrap justify-center gap-3">
+        {LEVELS.find(l => l.v === a.membershipLevel)!.months.map(m => <button key={m} className={cn(pill, "py-3", a.months === m && pillOn)} onClick={() => { setA({ ...a, months: m }); next(); }}>{m} {m === 1 ? "month" : "months"}</button>)}
+      </div></div>}
+    </Q>}
     {step === 5 && <Q title="Two quick ones">
       {([["age45plus", "I'm 45 or older"], ["pain", "I have pain or an injury right now"]] as const).map(([k, l]) => <button key={k} role="switch" aria-checked={a[k]} className={cn(pill, "flex items-center justify-between text-left", a[k] && pillOn)} onClick={() => setA({ ...a, [k]: !a[k] })}>
         <span>{l}</span><span className={cn("relative h-7 w-12 shrink-0 rounded-full transition-colors", a[k] ? "bg-storefront" : "bg-white/20")}><span className={cn("absolute top-1 size-5 rounded-full bg-white transition-all", a[k] ? "left-6" : "left-1")} /></span>
@@ -130,7 +141,7 @@ function Result({ plan, answers, onUnlock, unlocking, unlockError, onRestart }: 
 
   return <div className="mx-auto max-w-2xl">
     <div className="text-center mb-10">
-      <h1 className="font-display text-3xl md:text-5xl leading-tight">Your first {plan.totalWeeks} weeks at REBÉL</h1>
+      <h1 className="font-display text-3xl md:text-5xl leading-tight">Your {plan.months}-month {LEVELS.find(l => l.v === plan.membershipLevel)?.l.replace(/™/g, "")} plan</h1>
       <p className="mt-4 text-muted-foreground text-lg">{summary}</p>
     </div>
     {plan.routeToPhysio && <div className="mb-8 rounded-3xl border border-storefront/40 bg-storefront/10 p-6 text-center">
@@ -144,7 +155,7 @@ function Result({ plan, answers, onUnlock, unlocking, unlockError, onRestart }: 
       {plan.weeks.map((w, i) => <button key={w.week} role="tab" aria-selected={wk === i} onClick={() => setWk(i)} className={cn("shrink-0 rounded-full px-5 py-2.5 text-sm font-medium border", wk === i ? "bg-storefront border-storefront text-white" : "border-white/15 text-foreground")}>Week {w.week}</button>)}
     </div>
     {week && <div>
-      <div className="mb-5 flex flex-wrap items-center gap-3"><h2 className="font-display text-2xl">{week.phase}</h2>{week.level === 2 && <span className="rounded-full bg-storefront px-3 py-1 text-xs font-semibold text-white">Level 2 unlocked</span>}</div>
+      <div className="mb-5 flex flex-wrap items-center gap-3"><h2 className="font-display text-2xl">{week.phase}</h2>{week.level === 2 && plan.membershipLevel === 3 && <span className="rounded-full bg-storefront px-3 py-1 text-xs font-semibold text-white">Level 2 unlocked</span>}</div>
       <p className="mb-6 text-muted-foreground">{week.why}</p>
       <div className="flex flex-col gap-3">{week.sessions.map((s, i) => { const key = `${week.week}-${i}`; const shown = swaps[key] ?? s.format; const opts = [s.format, ...s.alternatives].filter(o => o !== shown); return (
         <div key={key} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-3xl border border-white/10 bg-white/[0.03] p-5">

@@ -19,6 +19,7 @@ import { Route as CafeRouteImport } from './routes/cafe'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DietRouteImport } from './routes/diet'
 import { Route as FiftyplusRouteImport } from './routes/fiftyplus'
+import { Route as GroupClassesRouteImport } from './routes/group-classes'
 import { Route as LongevityRouteImport } from './routes/longevity'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MyPlanRouteImport } from './routes/my-plan'
@@ -82,6 +83,11 @@ const DietRoute = DietRouteImport.update({
 const FiftyplusRoute = FiftyplusRouteImport.update({
   id: '/fiftyplus',
   path: '/fiftyplus',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GroupClassesRoute = GroupClassesRouteImport.update({
+  id: '/group-classes',
+  path: '/group-classes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LongevityRoute = LongevityRouteImport.update({
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/diet': typeof DietRoute
   '/fiftyplus': typeof FiftyplusRoute
+  '/group-classes': typeof GroupClassesRoute
   '/longevity': typeof LongevityRouteWithChildren
   '/mcp': typeof McpRoute
   '/my-plan': typeof MyPlanRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/diet': typeof DietRoute
   '/fiftyplus': typeof FiftyplusRoute
+  '/group-classes': typeof GroupClassesRoute
   '/longevity': typeof LongevityRouteWithChildren
   '/mcp': typeof McpRoute
   '/my-plan': typeof MyPlanRoute
@@ -221,6 +229,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/diet': typeof DietRoute
   '/fiftyplus': typeof FiftyplusRoute
+  '/group-classes': typeof GroupClassesRoute
   '/longevity': typeof LongevityRouteWithChildren
   '/mcp': typeof McpRoute
   '/my-plan': typeof MyPlanRoute
@@ -249,6 +258,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/diet'
     | '/fiftyplus'
+    | '/group-classes'
     | '/longevity'
     | '/mcp'
     | '/my-plan'
@@ -274,6 +284,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/diet'
     | '/fiftyplus'
+    | '/group-classes'
     | '/longevity'
     | '/mcp'
     | '/my-plan'
@@ -300,6 +311,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/diet'
     | '/fiftyplus'
+    | '/group-classes'
     | '/longevity'
     | '/mcp'
     | '/my-plan'
@@ -327,6 +339,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   DietRoute: typeof DietRoute
   FiftyplusRoute: typeof FiftyplusRoute
+  GroupClassesRoute: typeof GroupClassesRoute
   LongevityRoute: typeof LongevityRouteWithChildren
   McpRoute: typeof McpRoute
   MyPlanRoute: typeof MyPlanRoute
@@ -410,6 +423,13 @@ declare module '@tanstack/react-router' {
       path: '/fiftyplus'
       fullPath: '/fiftyplus'
       preLoaderRoute: typeof FiftyplusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/group-classes': {
+      id: '/group-classes'
+      path: '/group-classes'
+      fullPath: '/group-classes'
+      preLoaderRoute: typeof GroupClassesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/longevity': {
@@ -548,6 +568,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   DietRoute: DietRoute,
   FiftyplusRoute: FiftyplusRoute,
+  GroupClassesRoute: GroupClassesRoute,
   LongevityRoute: LongevityRouteWithChildren,
   McpRoute: McpRoute,
   MyPlanRoute: MyPlanRoute,

@@ -8,7 +8,7 @@ import groupPhoto from "@/assets/rebel-group-members.jpg.asset.json";
 
 import fiftyPhoto from "@/assets/rebel-fiftyplus-member.webp.asset.json";
 const SLIDES = [
-  { id: "group-classes", title: "Group Classes", label: "LEVELS 1–3", tagline: "Start. Strength. REBÉL UNLIMITED.", image: groupPhoto.url, to: "/bohofit" as const },
+  { id: "group-classes", title: "Group Classes", label: "LEVELS 1–3", tagline: "Start. Strength. REBÉL UNLIMITED.", image: groupPhoto.url, to: "/group-classes" as const },
   { id: "fifty-plus", title: "50+ by REBÉL", label: "1:1 | JOINTS, MOBILITY, BALANCE", tagline: "Strong. Mobile. Independent.", image: fiftyPhoto.url, to: "/fiftyplus" as const },
 ];
 export function ProgramCarousel() {

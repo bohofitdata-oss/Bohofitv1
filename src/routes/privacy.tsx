@@ -28,6 +28,9 @@ function PrivacyPage() {
           health data at any time — email <a className="underline" href="mailto:support@bearebel.in">support@bearebel.in</a>.
         </p>
         <p className="text-muted-foreground mt-4">
+          When a trial booking is saved, we may send Google a conversion event with the booking reference and lead type so we can measure which visits become enquiries. We do not send your name, phone number, email address, age, city or goal in that event.
+        </p>
+        <p className="text-muted-foreground mt-4">
           Full policy coming soon. <Link to="/" className="underline">Back to home</Link>.
         </p>
       </section>

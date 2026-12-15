@@ -59,7 +59,7 @@ function DietPage() {
             <div className="text-sm text-muted-foreground">Fitness only</div>
             <div className="text-3xl font-black mt-1">From ₹4,999</div>
             <p className="text-sm text-muted-foreground mt-2">Any REBÉL path. No diet add-on.</p>
-            <Button asChild variant="outline" className="mt-5"><Link to="/bohofit">See plans</Link></Button>
+            <Button asChild variant="outline" className="mt-5"><Link to="/group-classes">See plans</Link></Button>
           </div>
           <div className="rounded-2xl border bg-card p-7 hairline shadow-elegant">
             <div className="text-sm text-primary uppercase tracking-widest text-xs">Most picked</div>

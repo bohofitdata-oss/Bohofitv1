@@ -16,7 +16,7 @@ import { RebelMethod } from "@/components/RebelMethod";
 import { RebelJourney } from "@/components/RebelJourney";
 
 import { Button } from "@/components/ui/button";
-import { ArrowDownRight, Asterisk } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Asterisk, Star } from "lucide-react";
 import { TM } from "@/components/TM";
 import fiftyPhoto from "@/assets/rebel-fiftyplus-member.webp.asset.json";
 import { GOOGLE_REVIEW_SNAPSHOT } from "@/lib/google-review-snapshot";
@@ -60,11 +60,11 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "REBÉL — Calisthenics & Machine-Free Gym in HSR Layout, Bangalore" },
-      { name: "description", content: "Looking for a fitness centre near me? Try REBÉL in HSR Layout, Bangalore: coached calisthenics, strength, yoga, Pilates and spin. Book a free trial." },
+      { title: "REBÉL — 5.0 from 194 Google Reviews | HSR Layout Gym" },
+      { name: "description", content: "Rated 5.0 from 194 Google reviews. Try REBÉL's top-rated, coach-led machine-free training in HSR Layout, Bangalore. Book a free trial." },
       { name: "keywords", content: "calisthenics gym Bangalore, calisthenics Bangalore, gym in HSR Layout, machine-free gym Bangalore, group fitness classes HSR Layout, weightlifting classes Bangalore, yoga spin pilates HSR Layout, functional strength training Bangalore, 50+ fitness Bangalore, gym near me, calisthenics gym near me, fitness centre near me, fitness centre HSR Layout, fitness center near me, Pilates center near me, yoga center near me, beginner friendly gym Bangalore, advanced calisthenics HSR Layout" },
       { property: "og:title", content: "REBÉL — Calisthenics & Machine-Free Gym in Bangalore" },
-      { property: "og:description", content: "Beginner to advanced. Coach-led calisthenics, strength, yoga, Pilates and spin in HSR Layout, Bangalore. Guidance included — no paid-PT upsell." },
+      { property: "og:description", content: "5.0 from 194 Google reviews. Coach-led calisthenics, strength, yoga, Pilates and spin in HSR Layout, Bangalore. Book a free trial." },
       { name: "twitter:title", content: "REBÉL — Calisthenics & Machine-Free Gym in Bangalore" },
       { name: "twitter:description", content: "Find your level in HSR Layout. Beginner and advanced group classes, skill coaching and a free trial." },
       { property: "og:url", content: "https://bearebel.in/" },
@@ -96,7 +96,7 @@ function Home() {
           throw new Error("Choose one of the REBÉL offerings shown on this page.");
         }
         const route: Record<string, string> = {
-          group_classes: "/bohofit",
+          group_classes: "/group-classes",
           fifty_plus: "/fiftyplus",
         };
         await navigate({ href: route[offering] });
@@ -106,6 +106,7 @@ function Home() {
   return (
     <SiteShell>
       <HeroPanel />
+      <Testimonials />
       <TrainingEntry />
       <div id="group-classes" className="scroll-mt-20"><ProgramCarousel /></div>
       <WhatYouGet />
@@ -113,11 +114,6 @@ function Home() {
       <FiftyPlusFlagship />
       <div id="method"><RebelMethod /></div>
       <RebelJourney />
-
-
-
-
-      <Testimonials />
       <RebelGallery />
       <LocationSection />
       <ReferralSection />
@@ -137,7 +133,7 @@ function HeroPanel() {
     <div className="hero-remix-content relative container mx-auto px-5 md:px-8">
       <div className="hero-place-stamp font-mono"><Asterisk className="size-4 shrink-0" aria-hidden/><span>BANGALORE</span><span className="hero-place-divider" aria-hidden>/</span><span>NOT YOUR USUAL GYM</span></div>
       <h1 className="hero-remix-title">REBÉL<TM /><span>0 machines.<br/>0 sales.</span></h1>
-      <div className="hero-remix-bottom"><div><p className="hero-remix-hook">Fitness you actually finish.</p><p className="hero-remix-detail">Your first rep. Your first handstand.<br/>A coach for every next step.</p><Button asChild variant="secondary" className="hero-remix-cta"><Link to="/booking">Book a free trial <ArrowDownRight className="size-5" aria-hidden/></Link></Button><Button asChild variant="outline" className="hero-remix-cta mt-3 ml-0 sm:ml-3 bg-transparent"><Link to="/my-plan">Get your plan</Link></Button></div></div>
+      <div className="hero-remix-bottom"><div><p className="hero-remix-hook">Fitness you actually finish.</p><p className="hero-remix-detail">Your first rep. Your first handstand.<br/>A coach for every next step.</p><a href={GOOGLE_REVIEW_SNAPSHOT.listingUrl} target="_blank" rel="noopener noreferrer" className="hero-review-proof" aria-label="Rated 5.0 from 194 Google reviews"><span className="hero-review-stars" aria-hidden>{Array.from({length:5},(_,i)=><Star key={i} className="size-4 fill-current" />)}</span><strong>{GOOGLE_REVIEW_SNAPSHOT.rating.toFixed(1)}</strong><span>from {GOOGLE_REVIEW_SNAPSHOT.totalReviews} Google reviews</span><ArrowUpRight className="size-4" aria-hidden /></a><div><Button asChild variant="secondary" className="hero-remix-cta"><Link to="/booking">Book a free trial <ArrowDownRight className="size-5" aria-hidden/></Link></Button><Button asChild variant="outline" className="hero-remix-cta mt-3 ml-0 sm:ml-3 bg-transparent"><Link to="/my-plan">Get your plan</Link></Button></div></div></div>
     </div>
   </section>;
 }

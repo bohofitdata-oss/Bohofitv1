@@ -15,6 +15,7 @@ import { submitTrialBooking } from "@/lib/trial-booking.functions";
 import { joinWhatsAppLink } from "@/lib/join-request";
 import { waLink, BOHOFIT_WHATSAPP, bookingConfirmationMessage } from "@/lib/whatsapp";
 import { useBookingPrefill } from "@/hooks/useBookingPrefill";
+import { trackTrialBooking } from "@/lib/analytics";
 
 export const Route = createFileRoute("/booking")({
   staticData: { sitemap: true },
@@ -65,7 +66,8 @@ function BookingPage() {
     const details = { name: full_name, phone, email, age, city, goal };
     setBackupUrl(joinWhatsAppLink(details));
     try {
-      await submitTrial({ data: details });
+      const result = await submitTrial({ data: details });
+      trackTrialBooking(result.bookingId);
       setSubmitted({ name: full_name });
     } catch {
       toast.error("We couldn't save your request. Send your details on WhatsApp below.");

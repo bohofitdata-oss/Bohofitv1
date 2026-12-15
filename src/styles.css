@@ -626,6 +626,14 @@
 .hero-remix-hook { color: var(--foreground); font-size: 17px; font-weight: 600; }
 .hero-remix-detail { color: var(--foreground); font-size: 13px; line-height: 1.5; margin-top: 10px; }
 .hero-remix-cta { margin-top: 22px; height: 48px; padding-inline: 20px; border-radius: 0; background: var(--foreground); color: var(--background); border-bottom: 4px solid var(--storefront); }
+.hero-review-proof { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 20px; color: var(--foreground); font-size: 13px; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--foreground) 35%, transparent); text-underline-offset: 5px; }
+.hero-review-stars { display: inline-flex; gap: 2px; color: var(--storefront); }
+.app-store-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.app-store-link { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; color: var(--foreground); background: var(--card); transition: border-color 200ms ease, transform 200ms ease; }
+.app-store-link:hover { border-color: var(--storefront); transform: translateY(-2px); }
+.app-store-link-kicker, .app-store-link-name { display: block; }
+.app-store-link-kicker { color: var(--muted-foreground); font-size: 9px; }
+.app-store-link-name { margin-top: 2px; font-size: 13px; font-weight: 600; }
 .intro-video-control { position: absolute; z-index: 2; right: 24px; bottom: 24px; background: var(--header-glass); color: var(--foreground); border-color: var(--creative-outline); border-radius: 50%; }
 .training-entry { padding-block: 52px; }
 .training-entry-heading { display: grid; gap: 16px; margin-bottom: 32px; }

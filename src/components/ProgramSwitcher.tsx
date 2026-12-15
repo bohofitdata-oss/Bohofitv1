@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 type ProgramKey = "unpause" | "fifty_plus" | "group_classes";
 const PROGRAMS = [
   { key: "fifty_plus", to: "/fiftyplus" as const, name: "50+ by REBÉL", tag: "1:1 | Joints, mobility, balance" },
-  { key: "group_classes", to: "/bohofit" as const, name: "Group Classes", tag: "Levels 1–3" },
+  { key: "group_classes", to: "/group-classes" as const, name: "Group Classes", tag: "Levels 1–3" },
 ];
 export function ProgramSwitcher({ current }: { current?: ProgramKey }) {
   const [open, setOpen] = useState(false);

@@ -2,6 +2,7 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
+import { configuredGoogleTagIds } from "@/lib/analytics";
 
 function NotFoundComponent() {
   return (
@@ -27,7 +28,13 @@ function NotFoundComponent() {
 
 export const Route = createRootRoute({
   staticData: { sitemap: false },
-  head: () => ({
+  head: () => {
+    const googleTagIds = configuredGoogleTagIds(
+      import.meta.env.VITE_GOOGLE_TAG_ID,
+      import.meta.env.VITE_GOOGLE_ADS_CONVERSION_ID,
+    );
+    const googleTagBootstrap = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('js',new Date());${googleTagIds.map(id => `gtag('config',${JSON.stringify(id)},{anonymize_ip:true});`).join("")}`;
+    return {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -48,7 +55,12 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" },
     ],
-  }),
+    scripts: googleTagIds.length > 0 ? [
+      { src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleTagIds[0]!)}`, async: true },
+      { children: googleTagBootstrap },
+    ] : [],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

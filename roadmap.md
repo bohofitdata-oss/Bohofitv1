@@ -1,3 +1,11 @@
+# Site acquisition fixes
+
+- [ ] Track successful trial bookings as privacy-safe Google conversion events without sending contact details.
+- [ ] Replace public /bohofit links with /group-classes, retain a legacy redirect, and update canonical URLs and the sitemap.
+- [ ] Lead the homepage with the dated 5.0 rating from 194 Google reviews.
+- [ ] Add verified Apple App Store and Google Play links when the owner supplies the listings.
+- [ ] Verify booking conversion behaviour, routes, mobile/desktop review presentation, tests and build.
+
 # Agent integrations
 
 # Selected checkout, slot, booking and milestone security fixes

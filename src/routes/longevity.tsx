@@ -17,7 +17,7 @@ import nutritionImage from "@/assets/unpause-nutrition.jpg";
 
 export const Route = createFileRoute("/longevity")({
   staticData: { sitemap: false },
-  beforeLoad: () => { throw redirect({ to: "/bohofit", replace: true }); },
+  beforeLoad: () => { throw redirect({ to: "/group-classes", replace: true }); },
   head: () => ({ meta: [
     { title: "UnPause — Strength for perimenopause & menopause | REBÉL" },
     { name: "description", content: "One coach. One dietitian. Doctor-guided. Twelve weeks of personal strength training. Book your free UnPause consultation." },

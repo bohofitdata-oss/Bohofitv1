@@ -3,7 +3,9 @@ import test from "node:test";
 import {
   configuredGoogleTagIds,
   googleAdsSendTo,
+  isWhatsAppHref,
   trackTrialBooking,
+  trackWhatsAppClick,
   trialBookingParameters,
   type AnalyticsTarget,
 } from "./analytics";
@@ -54,6 +56,25 @@ test("without Google's tag the event remains available to a tag manager", () => 
   const id = "123e4567-e89b-42d3-a456-426614174000";
   assert.equal(trackTrialBooking(id, target), true);
   assert.deepEqual(target.dataLayer, [{ event: "generate_lead", ...trialBookingParameters(id) }]);
+});
+
+test("WhatsApp clicks exclude the prefilled message and personal details", () => {
+  const { target, gtagCalls } = fakeTarget();
+  const href = "https://wa.me/918100265630?text=Hello%20Test%20name%40example.com";
+  assert.equal(trackWhatsAppClick({ href, pagePath: "/booking", linkLocation: "confirmation" }, target), true);
+  assert.deepEqual(gtagCalls, [["event", "whatsapp_click", {
+    page_path: "/booking",
+    link_location: "confirmation",
+  }]]);
+  assert.equal(JSON.stringify(gtagCalls).includes("name%40example.com"), false);
+  assert.equal(trackWhatsAppClick({ href: "https://bearebel.in/booking", pagePath: "/" }, target), false);
+});
+
+test("WhatsApp clicks remain available to a tag manager before a Google ID is added", () => {
+  const target: AnalyticsTarget = { dataLayer: [] };
+  assert.equal(isWhatsAppHref("whatsapp://send?phone=918100265630"), true);
+  assert.equal(trackWhatsAppClick({ href: "https://api.whatsapp.com/send?phone=918100265630", pagePath: "/group-classes?level=start" }, target), true);
+  assert.deepEqual(target.dataLayer, [{ event: "whatsapp_click", page_path: "/group-classes", link_location: "/group-classes" }]);
 });
 
 test("only valid public Google IDs are configured", () => {

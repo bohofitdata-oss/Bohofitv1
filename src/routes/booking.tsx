@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { SiteShell } from "@/components/SiteShell";
@@ -52,6 +52,9 @@ function BookingPage() {
   const [loading, setLoading] = useState(false);
   const prefill = useBookingPrefill();
   const formKey = `${prefill.full_name}|${prefill.phone}|${prefill.email}|${prefill.age}|${prefill.city}`;
+  useEffect(() => {
+    if (submitted) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [submitted]);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

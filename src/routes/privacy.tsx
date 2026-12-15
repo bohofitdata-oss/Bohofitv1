@@ -28,7 +28,7 @@ function PrivacyPage() {
           health data at any time — email <a className="underline" href="mailto:support@bearebel.in">support@bearebel.in</a>.
         </p>
         <p className="text-muted-foreground mt-4">
-          When a trial booking is saved, we may send Google a conversion event with the booking reference and lead type so we can measure which visits become enquiries. We do not send your name, phone number, email address, age, city or goal in that event.
+          When a trial booking is saved, we may send Google a conversion event with the booking reference and lead type so we can measure which visits become enquiries. WhatsApp clicks send only the page and button location, never the prefilled message. We do not send your name, phone number, email address, age, city or goal in these events.
         </p>
         <p className="text-muted-foreground mt-4">
           Full policy coming soon. <Link to="/" className="underline">Back to home</Link>.

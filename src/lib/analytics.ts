@@ -1,4 +1,11 @@
+import {
+  GOOGLE_ADS_CONVERSION_ID,
+  GOOGLE_ADS_TRIAL_CONVERSION_LABEL,
+  GOOGLE_ADS_WHATSAPP_CONVERSION_LABEL,
+} from "./analytics-config";
+
 export const TRIAL_BOOKING_EVENT = "generate_lead";
+export const WHATSAPP_CLICK_EVENT = "whatsapp_click";
 
 export interface AnalyticsTarget {
   dataLayer?: Array<Record<string, unknown>>;
@@ -9,6 +16,12 @@ export interface AnalyticsTarget {
 interface ConversionOptions {
   adsConversionId?: string;
   adsConversionLabel?: string;
+}
+
+interface WhatsAppClickDetails {
+  href: string;
+  pagePath: string;
+  linkLocation?: string;
 }
 
 export function normalizeGoogleTagId(value: unknown): string {
@@ -34,6 +47,29 @@ export function trialBookingParameters(bookingId: string) {
   return { event_id: eventId, lead_type: "group_class_free_trial" } as const;
 }
 
+function emitEvent(
+  target: AnalyticsTarget,
+  eventName: string,
+  parameters: Record<string, unknown>,
+  conversionOptions: ConversionOptions,
+) {
+  if (typeof target.gtag === "function") {
+    target.gtag("event", eventName, parameters);
+    const sendTo = googleAdsSendTo(conversionOptions.adsConversionId, conversionOptions.adsConversionLabel);
+    if (sendTo) {
+      target.gtag("event", "conversion", {
+        send_to: sendTo,
+        ...(typeof parameters.event_id === "string" ? { transaction_id: parameters.event_id } : {}),
+        value: 0,
+        currency: "INR",
+      });
+    }
+    return;
+  }
+  target.dataLayer ??= [];
+  target.dataLayer.push({ event: eventName, ...parameters });
+}
+
 // Never pass contact details or form fields into this module. Google receives only
 // the booking reference and lead type; ad click attribution stays with Google's tag.
 export function trackTrialBooking(
@@ -51,29 +87,45 @@ export function trackTrialBooking(
     // Storage can be unavailable in strict browser modes; tracking can still proceed.
   }
 
-  if (typeof target.gtag === "function") {
-    target.gtag("event", TRIAL_BOOKING_EVENT, parameters);
-    const sendTo = googleAdsSendTo(
-      options.adsConversionId ?? import.meta.env.VITE_GOOGLE_ADS_CONVERSION_ID,
-      options.adsConversionLabel ?? import.meta.env.VITE_GOOGLE_ADS_CONVERSION_LABEL,
-    );
-    if (sendTo) {
-      target.gtag("event", "conversion", {
-        send_to: sendTo,
-        transaction_id: parameters.event_id,
-        value: 0,
-        currency: "INR",
-      });
-    }
-  } else {
-    target.dataLayer ??= [];
-    target.dataLayer.push({ event: TRIAL_BOOKING_EVENT, ...parameters });
-  }
+  emitEvent(target, TRIAL_BOOKING_EVENT, parameters, {
+    adsConversionId: options.adsConversionId ?? GOOGLE_ADS_CONVERSION_ID,
+    adsConversionLabel: options.adsConversionLabel ?? GOOGLE_ADS_TRIAL_CONVERSION_LABEL,
+  });
 
   try {
     target.sessionStorage?.setItem(dedupeKey, "1");
   } catch {
     // A duplicate guard is best-effort when browser storage is unavailable.
   }
+  return true;
+}
+
+export function isWhatsAppHref(href: string): boolean {
+  try {
+    const url = new URL(href, "https://bearebel.in");
+    return url.protocol === "whatsapp:" || url.hostname === "wa.me" || url.hostname === "whatsapp.com" || url.hostname.endsWith(".whatsapp.com");
+  } catch {
+    return false;
+  }
+}
+
+// The WhatsApp message URL is deliberately excluded: it can contain a member's
+// prefilled name or booking details. Only the page and optional button location go out.
+export function trackWhatsAppClick(
+  details: WhatsAppClickDetails,
+  suppliedTarget?: AnalyticsTarget,
+  options: ConversionOptions = {},
+): boolean {
+  const target = suppliedTarget ?? (typeof window === "undefined" ? undefined : window as AnalyticsTarget);
+  if (!target || !isWhatsAppHref(details.href)) return false;
+  const pagePath = details.pagePath.split(/[?#]/, 1)[0] || "/";
+  const linkLocation = details.linkLocation?.trim().slice(0, 80) || pagePath;
+  emitEvent(target, WHATSAPP_CLICK_EVENT, {
+    page_path: pagePath,
+    link_location: linkLocation,
+  }, {
+    adsConversionId: options.adsConversionId ?? GOOGLE_ADS_CONVERSION_ID,
+    adsConversionLabel: options.adsConversionLabel ?? GOOGLE_ADS_WHATSAPP_CONVERSION_LABEL,
+  });
   return true;
 }

@@ -3,6 +3,8 @@ import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
 import { configuredGoogleTagIds } from "@/lib/analytics";
+import { GOOGLE_ADS_CONVERSION_ID, GOOGLE_MEASUREMENT_ID } from "@/lib/analytics-config";
+import { AnalyticsBridge } from "@/components/AnalyticsBridge";
 
 function NotFoundComponent() {
   return (
@@ -29,10 +31,7 @@ function NotFoundComponent() {
 export const Route = createRootRoute({
   staticData: { sitemap: false },
   head: () => {
-    const googleTagIds = configuredGoogleTagIds(
-      import.meta.env.VITE_GOOGLE_TAG_ID,
-      import.meta.env.VITE_GOOGLE_ADS_CONVERSION_ID,
-    );
+    const googleTagIds = configuredGoogleTagIds(GOOGLE_MEASUREMENT_ID, GOOGLE_ADS_CONVERSION_ID);
     const googleTagBootstrap = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('js',new Date());${googleTagIds.map(id => `gtag('config',${JSON.stringify(id)},{anonymize_ip:true});`).join("")}`;
     return {
     meta: [
@@ -75,6 +74,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
       <body>
         {children}
         <Toaster />
+        <AnalyticsBridge />
         <Scripts />
       </body>
     </html>

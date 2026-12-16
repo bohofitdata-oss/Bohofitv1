@@ -34,6 +34,14 @@ export function configuredGoogleTagIds(...values: unknown[]): string[] {
   return [...new Set(values.map(normalizeGoogleTagId).filter(Boolean))];
 }
 
+// Expose only a valid public GA4 measurement ID, never an arbitrary secret value.
+export function resolveGoogleMeasurementId(savedValue: unknown, fallback: unknown = ""): string {
+  const savedId = normalizeGoogleTagId(savedValue);
+  if (savedId.startsWith("G-")) return savedId;
+  const fallbackId = normalizeGoogleTagId(fallback);
+  return fallbackId.startsWith("G-") ? fallbackId : "";
+}
+
 export function googleAdsSendTo(id: unknown, label: unknown): string {
   const conversionId = normalizeGoogleTagId(id);
   if (!conversionId.startsWith("AW-") || typeof label !== "string") return "";

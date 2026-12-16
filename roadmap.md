@@ -6,7 +6,7 @@
 - [x] Lead the homepage with the dated 5.0 rating from 194 Google reviews.
 - [x] Add the verified Apple App Store and Google Play listings supplied by the owner.
 - [x] Verify booking conversion behaviour, routes, mobile/desktop review presentation, tests and build; remove every disposable booking.
-- [ ] Connect events to Google once a GA4 G-ID exists (blocked: no ID has been supplied).
+- [x] Connect the saved GA4 G-ID; verify real Google page-view/WhatsApp requests and trial conversion tests. Publish to activate on the live site.
 
 # Agent integrations
 

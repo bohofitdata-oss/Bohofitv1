@@ -1,5 +1,6 @@
-// Public Google measurement settings — this is the only file to update later.
-// Paste the future GA4 ID between the quotes, for example "G-ABC123XYZ".
+// The saved GOOGLE_ANALYTICS_MEASUREMENT_ID is resolved server-side at runtime.
+// This public value is an optional fallback; keep all Google settings here.
+export const GOOGLE_MEASUREMENT_SECRET_NAME = "GOOGLE_ANALYTICS_MEASUREMENT_ID";
 export const GOOGLE_MEASUREMENT_ID = "";
 
 // Optional: add these only if Google Ads should also count either action.

@@ -14,7 +14,7 @@
 - Bind group membership checkout to a validated plan marker in the existing booking goal field and verify provider order amounts before marking paid; retain legacy booking plan enums and payment RPC.
 - Keep paid Group Classes entry in a page-local modal using the existing payment and membership-terms components; the existing booking page remains the free-trial flow.
 - Submit public trial requests through a validated server function with fixed booking state; never read private bookings back through anonymous browser access.
-- Keep Google measurement settings in `src/lib/analytics-config.ts` and route trial/WhatsApp events through `src/lib/analytics.ts`; never send contact details or prefilled WhatsApp messages to analytics.
+- Keep Google settings in `src/lib/analytics-config.ts`, resolve only the validated public measurement ID from the saved secret through `analytics.functions.ts` in the root loader, and route trial/WhatsApp events through `src/lib/analytics.ts`; this enables runtime configuration without exposing other secrets or contact details.
 - Prefetch public routine/rulebook assets into blobs before enabling download buttons; synchronous clicks retain mobile browser download activation.
 - Keep class operating rules and routine-level mapping in the browser-safe class-rulebook catalogue with tests; display changes must not alter membership terms or scheduling.
 - Keep public Google review excerpts in a dated browser-safe snapshot with original wording and source link; one-off imports must not expose account data or require runtime credentials.

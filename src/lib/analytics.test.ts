@@ -4,6 +4,7 @@ import {
   configuredGoogleTagIds,
   googleAdsSendTo,
   isWhatsAppHref,
+  resolveGoogleMeasurementId,
   trackTrialBooking,
   trackWhatsAppClick,
   trialBookingParameters,
@@ -81,4 +82,12 @@ test("only valid public Google IDs are configured", () => {
   assert.deepEqual(configuredGoogleTagIds("g-abc123", "AW-123456", "G-ABC123", "javascript:bad"), ["G-ABC123", "AW-123456"]);
   assert.equal(googleAdsSendTo("G-ABC123", "trialLabel"), "");
   assert.equal(googleAdsSendTo("AW-123456", "bad label"), "");
+});
+
+test("saved GA4 measurement setting takes precedence and never exposes arbitrary secret values", () => {
+  assert.equal(resolveGoogleMeasurementId(" g-abc123xyz ", "G-FALLBACK"), "G-ABC123XYZ");
+  assert.equal(resolveGoogleMeasurementId(undefined, "G-FALLBACK"), "G-FALLBACK");
+  assert.equal(resolveGoogleMeasurementId("private-value"), "");
+  assert.equal(resolveGoogleMeasurementId("AW-123456"), "");
+  assert.equal(resolveGoogleMeasurementId("GT-ABC123"), "");
 });

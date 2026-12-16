@@ -3,7 +3,8 @@ import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
 import { configuredGoogleTagIds } from "@/lib/analytics";
-import { GOOGLE_ADS_CONVERSION_ID, GOOGLE_MEASUREMENT_ID } from "@/lib/analytics-config";
+import { GOOGLE_ADS_CONVERSION_ID } from "@/lib/analytics-config";
+import { getGoogleMeasurementId } from "@/lib/analytics.functions";
 import { AnalyticsBridge } from "@/components/AnalyticsBridge";
 
 function NotFoundComponent() {
@@ -30,9 +31,11 @@ function NotFoundComponent() {
 
 export const Route = createRootRoute({
   staticData: { sitemap: false },
-  head: () => {
-    const googleTagIds = configuredGoogleTagIds(GOOGLE_MEASUREMENT_ID, GOOGLE_ADS_CONVERSION_ID);
-    const googleTagBootstrap = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('js',new Date());${googleTagIds.map(id => `gtag('config',${JSON.stringify(id)},{anonymize_ip:true});`).join("")}`;
+  loader: async () => ({ googleMeasurementId: await getGoogleMeasurementId() }),
+  head: ({ loaderData }) => {
+    const googleTagIds = configuredGoogleTagIds(loaderData?.googleMeasurementId, GOOGLE_ADS_CONVERSION_ID);
+    const firstGoogleTagId = googleTagIds[0];
+    const googleTagBootstrap = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('set','developer_id.dZjgwMW',true);gtag('js',new Date());${googleTagIds.map(id => `gtag('config',${JSON.stringify(id)},{anonymize_ip:true});`).join("")}`;
     return {
     meta: [
       { charSet: "utf-8" },
@@ -54,8 +57,8 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" },
     ],
-    scripts: googleTagIds.length > 0 ? [
-      { src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleTagIds[0]!)}`, async: true },
+    scripts: firstGoogleTagId ? [
+      { src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(firstGoogleTagId)}`, async: true },
       { children: googleTagBootstrap },
     ] : [],
     };

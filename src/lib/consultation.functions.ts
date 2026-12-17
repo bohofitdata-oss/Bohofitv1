@@ -1,5 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
+import { consultationRequestSchema, isAllowedConsultationDate, isAllowedConsultationTime } from "./consultation-request";
 
 const takenSlotsSchema = z.object({
   program: z.enum(["unpause", "fifty_plus"]),
@@ -27,4 +29,37 @@ export const getTakenConsultationSlots = createServerFn({ method: "POST" })
     });
     if (error || !rows) return [];
     return rows.map((row) => row.consult_time);
+  });
+
+type ConsultationResult =
+  | { ok: true; consultationId: string }
+  | { ok: false; reason: "slot_taken" | "save_failed" };
+
+// Public requests are validated here and inserted with fixed booking state.
+// Direct table inserts are disabled; the unique slot constraint closes races.
+export const requestConsultation = createServerFn({ method: "POST" })
+  .inputValidator((input) => consultationRequestSchema.parse(input))
+  .handler(async ({ data }): Promise<ConsultationResult> => {
+    if (!isAllowedConsultationDate(data.consult_date) || !isAllowedConsultationTime(data.consult_time)) {
+      throw new Error("Choose a consultation date and time from the available slots.");
+    }
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const authorization = getRequestHeader("authorization");
+    const token = authorization?.match(/^Bearer\s+(.+)$/i)?.[1];
+    let userId: string | null = null;
+    if (token) {
+      const { data: authData, error } = await supabaseAdmin.auth.getUser(token);
+      if (!error) userId = authData.user?.id ?? null;
+    }
+
+    const { data: consultation, error } = await supabaseAdmin
+      .from("consultations")
+      .insert({ ...data, user_id: userId, status: "new" })
+      .select("id")
+      .single();
+
+    if (error?.code === "23505") return { ok: false, reason: "slot_taken" };
+    if (error || !consultation) return { ok: false, reason: "save_failed" };
+    return { ok: true, consultationId: consultation.id };
   });

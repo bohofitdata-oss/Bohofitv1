@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { Check, MessageCircle } from "lucide-react";
 import { waLink, BOHOFIT_WHATSAPP } from "@/lib/whatsapp";
 import { consultationNotes } from "@/lib/unpause-booking";
-import { getTakenConsultationSlots } from "@/lib/consultation.functions";
+import { getTakenConsultationSlots, requestConsultation } from "@/lib/consultation.functions";
 
 type Program = "unpause" | "fifty_plus";
 
@@ -77,6 +77,7 @@ interface Props {
 
 export function ConsultationBooking({ program, problemAreas = [], eyebrow, headline, subtext, timeSlots = TIME_SLOTS, selectedConcerns = [], slotDescription }: Props) {
   const fetchTakenSlots = useServerFn(getTakenConsultationSlots);
+  const bookConsultation = useServerFn(requestConsultation);
   const days = useMemo(() => nextDays(10), []);
   const [date, setDate] = useState<string>(days[0]?.iso ?? "");
   const [time, setTime] = useState<string | null>(null);
@@ -109,58 +110,56 @@ export function ConsultationBooking({ program, problemAreas = [], eyebrow, headl
     if (!parsed.success) return toast.error(parsed.error.issues[0]?.message ?? "Check the form");
     const notes = consultationNotes((fd.get("notes") as string) || null, selectedConcerns);
     setLoading(true);
-    // Bind the request to the signed-in user (RLS allows only auth.uid() or NULL).
-    const { data: sessionData } = await supabase.auth.getSession();
-    const userId = sessionData.session?.user.id ?? null;
-    const { data, error } = await supabase
-      .from("consultations")
-      .insert({
-        user_id: userId,
-        program,
-        full_name: parsed.data.full_name,
-        phone: parsed.data.phone,
-        email: parsed.data.email,
-        age: parsed.data.age,
-        consult_date: date,
-        consult_time: time,
-        problem_areas: problemAreas,
-        notes,
-      })
-      .select("id")
-      .single();
-
-    if (error || !data) {
-      setLoading(false);
-      if (error?.code === "23505") {
-        toast.error("That slot was just taken. Please pick another time.");
-        setTaken((t) => [...t, time]);
-        setTime(null);
-      } else {
-        toast.error(error?.message ?? "Something went wrong");
-      }
-      return;
-    }
-
-    // Trigger team notification (WhatsApp + email). Silently ignore if not deployed yet.
-    // TODO: configure notify-consultation edge function with WhatsApp & email credentials.
     try {
-      await supabase.functions.invoke("notify-consultation", {
-        body: {
-          consultation_id: data.id,
-          program: PROGRAM_LABEL[program],
+      const result = await bookConsultation({
+        data: {
+          program,
           full_name: parsed.data.full_name,
           phone: parsed.data.phone,
           email: parsed.data.email,
+          age: parsed.data.age,
           consult_date: date,
           consult_time: time,
           problem_areas: problemAreas,
           notes,
         },
       });
-    } catch { /* non-blocking */ }
 
-    setLoading(false);
-    setSubmitted({ name: parsed.data.full_name, date, time });
+      if (!result.ok) {
+        if (result.reason === "slot_taken") {
+          toast.error("That slot was just taken. Please pick another time.");
+          setTaken((t) => [...t, time]);
+          setTime(null);
+        } else {
+          toast.error("We couldn't reserve your consultation. Please try again or contact us on WhatsApp.");
+        }
+        return;
+      }
+
+      // Trigger team notification (WhatsApp + email). Silently ignore if not deployed yet.
+      // TODO: configure notify-consultation edge function with WhatsApp & email credentials.
+      try {
+        await supabase.functions.invoke("notify-consultation", {
+          body: {
+            consultation_id: result.consultationId,
+            program: PROGRAM_LABEL[program],
+            full_name: parsed.data.full_name,
+            phone: parsed.data.phone,
+            email: parsed.data.email,
+            consult_date: date,
+            consult_time: time,
+            problem_areas: problemAreas,
+            notes,
+          },
+        });
+      } catch { /* non-blocking */ }
+
+      setSubmitted({ name: parsed.data.full_name, date, time });
+    } catch {
+      toast.error("We couldn't reserve your consultation. Please try again or contact us on WhatsApp.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (submitted) {

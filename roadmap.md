@@ -1,3 +1,9 @@
+# Edgier REBÉL homepage
+
+- [x] Replace highlighted offering decorations and rounded benefit grid with sharper, premium treatments.
+- [x] Change homepage display typography and compact the six-phase journey without changing flows.
+- [x] Verify mobile/desktop presentation, program navigation and build; 73 existing tests passed.
+
 # Site acquisition fixes
 
 - [x] Track successful trial bookings as privacy-safe Google conversion events without sending contact details.

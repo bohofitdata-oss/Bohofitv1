@@ -105,6 +105,7 @@ function Home() {
   });
   return (
     <SiteShell>
+      <div className="rebel-home">
       <HeroPanel />
       <Testimonials />
       <TrainingEntry />
@@ -120,6 +121,7 @@ function Home() {
       <FAQTeaser />
 
       <section className="editorial-section"><div className="container mx-auto px-5 md:px-8 text-center"><p className="rebel-label mb-6">For the long run</p><h2 className="editorial-title">Train today.<br />Stay fit for life.</h2><Button asChild className="rounded-full mt-9 px-7 h-11"><Link to="/booking">Speak with us</Link></Button></div></section>
+      </div>
     </SiteShell>
   );
 }

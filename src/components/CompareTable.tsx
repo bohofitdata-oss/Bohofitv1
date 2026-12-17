@@ -14,7 +14,6 @@ export function CompareTable() {
         <Reveal>
           <div className="section-heading-row">
             <div>
-              <p className="rebel-label mb-4">Different ways to train</p>
               <h2 className="editorial-title">
                 The REBÉL<TM /> standard.
               </h2>
@@ -26,8 +25,8 @@ export function CompareTable() {
         </Reveal>
 
         <Reveal delay={60}>
-          <p className="compare-swipe-hint font-mono text-[11px] text-muted-foreground mt-8 md:hidden">
-            OUR STANDARD / QUESTIONS TO ASK
+          <p className="compare-swipe-hint text-[11px] text-muted-foreground mt-8 md:hidden">
+            Our standards. Your questions. Swipe to compare →
           </p>
           <div className="compare-scroll mt-3 md:mt-10" role="region" aria-label="REBÉL compared with other gyms" tabIndex={0}>
             <table className="compare-table">

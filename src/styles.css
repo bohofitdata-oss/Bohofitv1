@@ -41,6 +41,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --font-athletic: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, monospace;
   --color-storefront: var(--storefront);
@@ -677,3 +678,73 @@
   .included-guidance-band > span { display: block; margin-left: auto; white-space: nowrap; }
 }
 @media(max-width:359px) { .video-intro .hero-remix-title { font-size: 56px; } .video-intro .hero-remix-title > span { font-size: 32px; } }
+
+/* REBÉL homepage: athletic editorial, not a dashboard of decorative cards. */
+.rebel-home { --home-rule: color-mix(in oklab, var(--foreground) 22%, transparent); --home-paper: oklch(0.94 0.005 95); }
+.rebel-home .editorial-title, .rebel-home .training-entry-heading h2 {
+  font-family: var(--font-athletic); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(42px, 5.8vw, 76px); line-height: 0.95; letter-spacing: -0.015em;
+}
+.rebel-home .creative-section { padding-block: 54px; }
+.rebel-home .section-heading-row { gap: 18px; margin-bottom: 28px; }
+.rebel-home .editorial-header { margin-bottom: 26px; }
+.rebel-home .editorial-header .editorial-copy { margin-top: 16px; }
+.rebel-home .rebel-label { font-family: var(--font-sans); letter-spacing: 0.04em; font-size: 11px; }
+.rebel-home .hero-place-stamp { font-family: var(--font-sans); font-weight: 700; }
+.rebel-home .video-intro .hero-remix-title > span { font-family: var(--font-athletic); font-weight: 700; text-transform: uppercase; font-size: 52px; }
+.rebel-home .program-nav { border-radius: 0; border-color: var(--home-rule); }
+.rebel-home .offering-slide { flex-basis: 90%; max-width: none; }
+.rebel-home .offering-swipe-card { aspect-ratio: 4/5; border-radius: 0; border: 0; padding: 20px; box-shadow: none; }
+.rebel-home .offering-swipe-card:hover { transform: none; }
+.offering-card-top { position: relative; }
+.offering-category { display: inline-block; font-family: var(--font-sans); font-size: 12px; font-weight: 600; color: var(--foreground); padding-bottom: 7px; border-bottom: 2px solid var(--storefront); }
+.offering-card-1 .offering-category { border-color: var(--warm-gold); }
+.offering-level-label { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.03em; }
+.rebel-home .offering-swipe-card .offering-title { font-family: var(--font-athletic); text-transform: uppercase; font-weight: 700; font-size: 45px; line-height: 1; }
+.rebel-home .offering-arrow { border: 0; border-radius: 0; width: 36px; height: 36px; color: var(--background); background: var(--foreground); }
+.program-switch { display: flex; gap: 22px; margin-top: 18px; }
+.program-switch button { padding-block: 9px; font-family: var(--font-sans); font-size: 12px; color: var(--muted-foreground); border-bottom: 2px solid transparent; cursor: pointer; }
+.program-switch button[aria-pressed="true"] { color: var(--foreground); border-color: var(--storefront); }
+.program-switch button:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
+.rebel-home .benefits-section { border-top: 1px solid var(--home-rule); }
+.benefit-ledger { display: grid; border-top: 2px solid var(--foreground); }
+.benefit-statement { min-width: 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; align-items: center; padding-block: 23px; border-bottom: 1px solid var(--home-rule); }
+.benefit-statement h3 { font-family: var(--font-sans); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.03em; }
+.benefit-statement p { font-size: 13px; line-height: 1.5; }
+.benefit-statement:first-child h3 { color: var(--storefront); }
+.rebel-home .rebel-number-remix { margin-top: 32px; gap: 24px; padding: 24px 20px; background: var(--home-paper); color: var(--background); border: 0; }
+.rebel-home .rebel-number-remix strong { font-family: var(--font-athletic); font-weight: 700; }
+.rebel-home .rebel-number-remix p, .rebel-home .number-zero p span { color: var(--background); }
+.rebel-home .number-programs, .rebel-home .number-zero { border-color: color-mix(in oklab, var(--background) 20%, transparent); }
+.rebel-home .number-zero strong { color: var(--primary); -webkit-text-stroke: 0; font-size: 68px; }
+.proof-label { font-size: 12px; font-weight: 600; }
+.rebel-home .compare-section .section-heading-row { padding-top: 22px; border-top: 3px solid var(--storefront); }
+.rebel-home .compare-scroll { border-radius: 0; background: var(--background); }
+.rebel-home .compare-table th, .rebel-home .compare-table td { padding: 13px 14px; }
+.rebel-home .compare-section .font-mono { font-family: var(--font-sans); }
+.rebel-home .journey-section { border-block: 1px solid var(--home-rule); }
+.rebel-home .journey-word { font-family: inherit; font-weight: inherit; color: var(--storefront); }
+.journey-track { display: grid; list-style: none; border-top: 2px solid var(--storefront); }
+.journey-track li { display: grid; grid-template-columns: minmax(0,0.8fr) minmax(0,1.2fr); align-items: center; gap: 16px; padding-block: 17px; border-bottom: 1px solid var(--home-rule); }
+.journey-track h3 { font-family: var(--font-athletic); font-weight: 600; text-transform: uppercase; font-size: 28px; line-height: 1; }
+.journey-track p { font-size: 13px; line-height: 1.45; }
+.journey-signoff { margin-top: 20px; font-size: 12px; font-weight: 600; color: var(--foreground); }
+.rebel-home .method-ticket { border-radius: 0; transform: none; box-shadow: none; }
+.rebel-home .method-ticket:hover { transform: none; }
+.rebel-home .method-ticket-symbol { opacity: 0.2; }
+@media(min-width:768px) {
+  .rebel-home .creative-section { padding-block: 76px; }
+  .rebel-home .section-heading-row { grid-template-columns: 1.4fr 1fr; gap: 36px; }
+  .rebel-home .offering-slide { flex-basis: calc(50% - 14px); }
+  .rebel-home .offering-swipe-card { aspect-ratio: 5/4; padding: 28px; }
+  .rebel-home .offering-swipe-card .offering-title { font-size: 56px; }
+  .rebel-home .video-intro .hero-remix-title > span { font-size: 78px; }
+  .benefit-ledger { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 40px; }
+  .benefit-statement { padding-block: 28px; }
+  .benefit-statement h3 { font-size: 23px; }
+  .benefit-statement p { font-size: 14px; }
+  .journey-track { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .journey-track li { display: block; padding: 24px 20px 24px 0; }
+  .journey-track h3 { font-size: 34px; }
+  .journey-track p { margin-top: 10px; max-width: 25ch; }
+}
